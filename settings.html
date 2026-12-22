@@ -103,6 +103,7 @@
     <div class="sec" data-vi="Clawd Brush (kiểm tra bản vẽ)" data-en="Clawd Brush (drawing check)"></div>
     <div class="card">
       <div class="row"><label data-vi="Thư mục tiêu chuẩn" data-en="Standards folder"><span class="desc" data-vi="Thả file BCA, naming... vào đây để Clawd đối chiếu khi kiểm tra" data-en="Drop BCA, naming files here for Clawd to check against"></span></label><button class="mini" id="stdbtn" data-vi="Mở thư mục" data-en="Open folder"></button></div>
+      <div class="row"><label data-vi="Bộ nhớ đã học" data-en="Learned memory"><span class="desc" id="memcount"></span></label><button class="mini" id="memreset" data-vi="Làm mới" data-en="Reset"></button></div>
     </div>
 
     <div class="sec" data-vi="Mở nhanh & giao diện" data-en="Quick launch & look"></div>
@@ -129,7 +130,16 @@
   function post(o){ try { host.postMessage(o); } catch(e){} }
   if (host) host.addEventListener("message", e => handle(e.data));
 
-  function tr(){ document.querySelectorAll("[data-vi]").forEach(el=>{ const t=en?el.getAttribute("data-en"):el.getAttribute("data-vi"); if(t!==null) el.textContent=t; }); }
+  // Set a label's own text while keeping any child element (e.g. a .desc span) intact.
+  function tr(){ document.querySelectorAll("[data-vi]").forEach(el=>{
+    const t=en?el.getAttribute("data-en"):el.getAttribute("data-vi"); if(t===null) return;
+    if(el.children.length>0 && el.firstChild){
+      if(el.firstChild.nodeType===3) el.firstChild.nodeValue=t;
+      else el.insertBefore(document.createTextNode(t), el.firstChild);
+    } else el.textContent=t;
+  }); }
+
+  function setMem(n){ const e=document.getElementById("memcount"); if(e) e.textContent = (n>0? (en? n+" rules":n+" luật") : (en?"empty":"trống")); }
 
   function handle(m){
     if (m.type === "init"){
@@ -146,8 +156,10 @@
         else el.value = v;
       });
       tr();
+      setMem(m.memrules||0);
     }
     else if (m.type === "quickapp"){ const el=document.querySelector('[data-key="quickapp"]'); if(el) el.value = m.path || ""; }
+    else if (m.type === "mem"){ setMem(m.n||0); }
   }
 
   function collect(){
@@ -162,6 +174,9 @@
   document.getElementById("cancel").onclick = ()=> post({ type:"cancel" });
   document.getElementById("browse").onclick = ()=> post({ type:"browse" });
   document.getElementById("stdbtn").onclick = ()=> post({ type:"browseStandards" });
+  document.getElementById("memreset").onclick = ()=>{
+    if(confirm(en?"Clear everything Clawd Brush has learned?":"Xoá toàn bộ bộ nhớ Clawd Brush đã học?")) post({ type:"resetMemory" });
+  };
 
   post({ type:"ready" });
 </script>
