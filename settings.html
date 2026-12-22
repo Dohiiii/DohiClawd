@@ -100,6 +100,11 @@
       <div class="row"><label data-vi="Tự nhận khi copy lỗi Revit" data-en="Notice copied Revit warnings"></label><label class="sw"><input type="checkbox" data-key="clipwatch"><span></span></label></div>
     </div>
 
+    <div class="sec" data-vi="Clawd Brush (kiểm tra bản vẽ)" data-en="Clawd Brush (drawing check)"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Thư mục tiêu chuẩn" data-en="Standards folder"><span class="desc" data-vi="Thả file BCA, naming... vào đây để Clawd đối chiếu khi kiểm tra" data-en="Drop BCA, naming files here for Clawd to check against"></span></label><button class="mini" id="stdbtn" data-vi="Mở thư mục" data-en="Open folder"></button></div>
+    </div>
+
     <div class="sec" data-vi="Mở nhanh & giao diện" data-en="Quick launch & look"></div>
     <div class="card">
       <div class="row"><label data-vi="Mở app khi double-click Clawd" data-en="App on double-click"></label><div class="inline"><input type="text" data-key="quickapp" style="min-width:120px"><button class="mini" id="browse" data-vi="Chọn..." data-en="Browse..."></button></div></div>
@@ -156,6 +161,7 @@
   document.getElementById("save").onclick = ()=> post({ type:"save", cfg: collect() });
   document.getElementById("cancel").onclick = ()=> post({ type:"cancel" });
   document.getElementById("browse").onclick = ()=> post({ type:"browse" });
+  document.getElementById("stdbtn").onclick = ()=> post({ type:"browseStandards" });
 
   post({ type:"ready" });
 </script>
