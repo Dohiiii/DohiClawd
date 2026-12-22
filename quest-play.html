@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd Quest</title>
+<style>
+  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
+         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --ok:#27ae7d; --oksoft:#e9f8f1; --bad:#e65353; --badsoft:#fcecec; }
+  *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:flex;flex-direction:column;height:100vh}
+  header{background:var(--accent);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
+  header h1{font-size:19px;margin:0;font-weight:600}
+  header .meta{font-size:14px;color:#ffe2ce;font-weight:600;font-variant-numeric:tabular-nums}
+  .bar{height:6px;background:var(--soft)}
+  .bar > div{height:100%;width:100%;background:var(--accent);transition:width .1s linear}
+  main{flex:1;overflow:auto;padding:22px}
+  .q{font-size:19px;font-weight:600;line-height:1.45;margin:4px 0 20px}
+  .opt{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+       padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:.12s;font-size:16px}
+  .opt:hover{border-color:var(--accent);background:var(--soft)}
+  .opt .badge{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);
+              display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .opt.correct{background:var(--oksoft);border-color:var(--ok)} .opt.correct .badge{background:var(--ok);color:#fff}
+  .opt.wrong{background:var(--badsoft);border-color:var(--bad)} .opt.wrong .badge{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55} .opt.lock{pointer-events:none}
+  footer{background:#fff;border-top:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+  .score{color:var(--muted);font-weight:600;font-size:15px}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:18px;padding:9px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--accent-d)}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding:30px}
+  .center .big{font-size:40px;font-weight:700;color:var(--accent);margin:6px 0}
+  .center p{font-size:17px;color:var(--ink);line-height:1.5;margin:6px 0}
+  .center .sub{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1 id="title">Clawd Quest</h1><div class="meta" id="meta"></div></header>
+  <div class="bar"><div id="prog"></div></div>
+  <main id="main"><div class="center"><p>Đang tải câu hỏi...</p></div></main>
+  <footer><div class="score" id="score"></div><button class="btn" id="lead">Bảng xếp hạng</button></footer>
+</div>
+<script>
+  const DB = "https://clawd-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const P = new URLSearchParams(location.search);
+  const NAME = P.get("name") || "Player";
+  const SRC = (P.get("src") || "").replace(/\/$/, "");
+  const KEY = (P.get("key") || NAME).replace(/[.#$\[\]\/\s]/g, "_") || "player";
+  const SEC = 7, COUNT = 10, PER = 10, OPEN_FROM = 13, OPEN_TO = 16;
+
+  const main = document.getElementById("main"), progEl = document.getElementById("prog"),
+        metaEl = document.getElementById("meta"), scoreEl = document.getElementById("score"),
+        titleEl = document.getElementById("title");
+  document.getElementById("lead").onclick = () => { if (SRC) location.href = SRC + "/leaderboard.html"; };
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  // Deterministic pick-of-the-day (32-bit LCG shuffle) so everyone gets the same 10.
+  function pickForDay(pool, n){
+    const d=new Date(); let s=((d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>>>0);
+    s=(Math.imul(s,2654435761)+1)>>>0;
+    const idx=pool.map((_,i)=>i);
+    for(let i=idx.length-1;i>0;i--){ s=(Math.imul(s,1664525)+1013904223)>>>0; const j=s%(i+1); const t=idx[i];idx[i]=idx[j];idx[j]=t; }
+    return idx.slice(0,Math.min(n,pool.length)).map(k=>pool[k]);
+  }
+
+  function msg(html){ main.innerHTML = '<div class="center">'+html+'</div>'; progEl.style.width="0%"; metaEl.textContent=""; scoreEl.textContent=""; }
+
+  async function start(){
+    const now = new Date();
+    if (now.getHours() < OPEN_FROM || now.getHours() >= OPEN_TO){
+      msg('<div class="big">13h - 16h</div><p>Clawd Quest mở lúc 1-4 giờ chiều.</p><p class="sub">Quay lại giờ đó nhé!</p>'); return;
+    }
+    const last = localStorage.getItem("clawdquest_done");
+    if (last && last.split("|")[0] === todayStr()){
+      msg('<p>Hôm nay bạn chơi rồi 🎉</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">Mai (13-16h) quay lại để leo bảng xếp hạng!</p>'); return;
+    }
+    let txt="";
+    try { const r = await fetch(SRC + "/quest.txt?t=" + Date.now(), {cache:"no-store"}); txt = await r.text(); } catch(e){}
+    const pool = txt.split("\n").map(l=>l.trim().split("|")).filter(p=>p.length===6 && p[0].length>3)
+                    .map(p=>({q:p[0].trim(),o:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],a:+p[5]}));
+    if (!pool.length){ msg('<p>Chưa tải được câu hỏi hôm nay.</p><p class="sub">Thử lại sau nhé.</p>'); return; }
+    runQuiz(pickForDay(pool, COUNT));
+  }
+
+  function runQuiz(qs){
+    let at=0, score=0, totalTime=0, timer=null, deadline=0, answered=false;
+
+    function showScore(){ scoreEl.textContent = "Điểm: " + score + "/100"; }
+    function tick(){
+      const rem = (deadline - Date.now())/1000;
+      progEl.style.width = Math.max(0, rem/SEC*100) + "%";
+      progEl.style.background = rem < SEC*0.3 ? "#e65353" : (rem < SEC*0.55 ? "#f0a03c" : "#cd6a4a");
+      metaEl.textContent = "Câu " + (at+1) + "/" + qs.length + "  ·  " + Math.max(0,Math.ceil(rem)) + "s";
+      if (rem <= 0){ clearInterval(timer); lock(-1); }
+    }
+    function render(){
+      if (at >= qs.length) return finish();
+      answered=false;
+      const q = qs[at];
+      let h = '<div class="q">'+esc(q.q)+'</div>';
+      q.o.forEach((o,i)=>{ h += '<div class="opt" data-i="'+i+'"><div class="badge">'+String.fromCharCode(65+i)+'</div><div>'+esc(o)+'</div></div>'; });
+      main.innerHTML = h;
+      main.querySelectorAll(".opt").forEach(el=> el.onclick = ()=> lock(+el.dataset.i));
+      showScore();
+      deadline = Date.now() + SEC*1000;
+      timer = setInterval(tick, 100); tick();
+    }
+    function lock(choice){
+      if (answered) return; answered=true; clearInterval(timer);
+      const q = qs[at], els = main.querySelectorAll(".opt");
+      els.forEach(e=>e.classList.add("lock"));
+      const taken = choice<0 ? SEC : Math.min(SEC, SEC - (deadline-Date.now())/1000);
+      totalTime += Math.max(0, taken);
+      if (choice === q.a){ score += PER; els[choice].classList.add("correct"); }
+      else { if (choice>=0) els[choice].classList.add("wrong"); els[q.a].classList.add("correct");
+             els.forEach((e,i)=>{ if(i!==q.a && i!==choice) e.classList.add("dim"); }); }
+      scoreEl.textContent = (choice<0 ? "Hết giờ! " : "") + "Điểm: " + score + "/100";
+      setTimeout(()=>{ at++; render(); }, 1050);
+    }
+    function finish(){
+      progEl.style.width="100%"; metaEl.textContent="Xong"; titleEl.textContent="Hoàn thành!";
+      const secs = Math.round(totalTime);
+      msg('<p>Bạn được</p><div class="big">'+score+'/100</div><p class="sub">Thời gian: '+secs+'s · mai (13-16h) quay lại để leo bảng xếp hạng nhé!</p>');
+      localStorage.setItem("clawdquest_done", todayStr()+"|"+score);
+      submit(score, secs);
+    }
+    render();
+  }
+
+  async function submit(score, secs){
+    if (!DB) return;
+    const m = (()=>{ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1); })();
+    const dd = pad(new Date().getDate());
+    try {
+      await fetch(DB+"/scores/"+m+"/"+KEY+"/name.json", {method:"PUT", body: JSON.stringify(NAME)});
+      await fetch(DB+"/scores/"+m+"/"+KEY+"/days/"+dd+".json", {method:"PUT", body: JSON.stringify({s:score,t:secs})});
+    } catch(e){}
+  }
+
+  start();
+</script>
+</body>
+</html>
