@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài đặt Clawd</title>
+<style>
+  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
+         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:flex;flex-direction:column;height:100vh}
+  header{background:var(--accent);color:#fff;padding:14px 20px;flex:none}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  main{flex:1;overflow-y:auto;padding:18px 20px}
+  .sec{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-d);margin:20px 0 8px}
+  .sec:first-child{margin-top:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 15px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row label{font-size:14.5px;flex:1}
+  .row .desc{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  input[type=text],input[type=time],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-family:inherit;background:#f7f8fa;color:var(--ink);outline:none}
+  input[type=text]:focus,select:focus{border-color:var(--accent)}
+  input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:14px;background:#f7f8fa;color:var(--ink);outline:none;text-align:right}
+  input[type=text]{min-width:150px}
+  input[type=color]{width:46px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;padding:2px}
+  .sw{position:relative;width:44px;height:25px;flex:none}
+  .sw input{opacity:0;width:0;height:0}
+  .sw span{position:absolute;inset:0;background:#cfd4dc;border-radius:25px;transition:.2s;cursor:pointer}
+  .sw span:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .sw input:checked + span{background:var(--accent)}
+  .sw input:checked + span:before{transform:translateX(19px)}
+  .unit{color:var(--muted);font-size:13px}
+  .inline{display:flex;align-items:center;gap:8px}
+  .mini{background:var(--soft);color:var(--accent-d);border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .mini:hover{background:#f2e1d6}
+  footer{flex:none;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:flex;justify-content:flex-end;gap:10px}
+  .btn{border:0;border-radius:12px;padding:9px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .save{background:var(--accent);color:#fff}.save:hover{background:var(--accent-d)}
+  .cancel{background:#eef0f3;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1 id="title">Cài đặt Clawd</h1></header>
+  <main>
+    <div class="sec" data-vi="Chung" data-en="General"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Tên Clawd gọi bạn" data-en="What Clawd calls you"></label><input type="text" data-key="username"></div>
+      <div class="row"><label data-vi="Ngôn ngữ" data-en="Language"></label><select data-key="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
+      <div class="row"><label data-vi="Cỡ Clawd" data-en="Clawd size"></label><select data-key="size"><option value="3" data-vi="Nhỏ" data-en="Small"></option><option value="4" data-vi="Vừa nhỏ" data-en="Smaller"></option><option value="6" data-vi="Vừa" data-en="Medium"></option><option value="8" data-vi="To" data-en="Large"></option><option value="11" data-vi="Rất to" data-en="Huge"></option></select></div>
+      <div class="row"><label data-vi="Giao diện tối" data-en="Dark look"></label><div class="sw"><input type="checkbox" data-key="darktheme"><span></span></div></div>
+      <div class="row"><label data-vi="Màu của Clawd" data-en="Clawd's colour"></label><input type="color" data-key="crabcolor"></div>
+    </div>
+
+    <div class="sec" data-vi="Hành vi" data-en="Behaviour"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Ngủ khi không di chuột sau" data-en="Sleep when idle after"></label><div class="inline"><input type="number" min="10" max="7200" data-key="sleepaftersec"><span class="unit" data-vi="giây" data-en="sec"></span></div></div>
+      <div class="row"><label data-vi="Tự đi chỗ khác sau" data-en="Wander off after"></label><div class="inline"><input type="number" min="10" max="7200" data-key="leaveaftersec"><span class="unit" data-vi="giây" data-en="sec"></span></div></div>
+      <div class="row"><label data-vi="Khởi động cùng Windows" data-en="Start with Windows"></label><div class="sw"><input type="checkbox" data-key="startwithwindows"><span></span></div></div>
+      <div class="row"><label data-vi="Nghe thông báo Windows" data-en="Listen to Windows notifications"><span class="desc" data-vi="WhatsApp, Messenger..." data-en="WhatsApp, Messenger..."></span></label><div class="sw"><input type="checkbox" data-key="notifywatch"><span></span></div></div>
+    </div>
+
+    <div class="sec" data-vi="Nhắc nhở" data-en="Reminders"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Bật nhắc nhở" data-en="Reminders on"></label><div class="sw"><input type="checkbox" data-key="reminders"><span></span></div></div>
+      <div class="row"><label data-vi="Nhắc Sync mỗi" data-en="Sync reminder every"></label><div class="inline"><input type="number" min="1" max="999" data-key="synceverymin"><span class="unit" data-vi="phút" data-en="min"></span></div></div>
+      <div class="row"><label data-vi="Nhắc uống nước mỗi" data-en="Water reminder every"></label><div class="inline"><input type="number" min="1" max="999" data-key="watereverymin"><span class="unit" data-vi="phút" data-en="min"></span></div></div>
+      <div class="row"><label data-vi="Báo giờ mỗi tiếng" data-en="Announce the time hourly"></label><div class="sw"><input type="checkbox" data-key="hourlytime"><span></span></div></div>
+    </div>
+
+    <div class="sec" data-vi="Lời đùa & mẹo" data-en="Jokes & tips"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Kể chuyện cười" data-en="Tell jokes"></label><div class="sw"><input type="checkbox" data-key="jokes"><span></span></div></div>
+      <div class="row"><label data-vi="Gợi ý mẹo Revit" data-en="Share Revit tips"></label><div class="sw"><input type="checkbox" data-key="tips"><span></span></div></div>
+      <div class="row"><label data-vi="Tần suất (phút): từ" data-en="Frequency (min): from"></label><div class="inline"><input type="number" min="1" max="240" data-key="chatterminmin"><span class="unit" data-vi="đến" data-en="to"></span><input type="number" min="1" max="240" data-key="chattermaxmin"></div></div>
+    </div>
+
+    <div class="sec" data-vi="Lịch hằng ngày & thời tiết" data-en="Daily schedule & weather"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Chào buổi sáng lúc" data-en="Morning hello at"></label><div class="inline"><div class="sw"><input type="checkbox" data-key="morninggreet"><span></span></div><input type="time" data-key="morningtime"></div></div>
+      <div class="row"><label data-vi="Nhắc tan làm lúc" data-en="Go-home reminder at"></label><div class="inline"><div class="sw"><input type="checkbox" data-key="leavereminder"><span></span></div><input type="time" data-key="leavetime"></div></div>
+      <div class="row"><label data-vi="Kèm dự báo thời tiết" data-en="Add a weather forecast"></label><div class="sw"><input type="checkbox" data-key="leaveweather"><span></span></div></div>
+      <div class="row"><label data-vi="Tự nhận vị trí (thời tiết)" data-en="Auto-detect location"></label><div class="sw"><input type="checkbox" data-key="wxauto"><span></span></div></div>
+      <div class="row"><label data-vi="Thành phố (nếu không tự nhận)" data-en="City (if not auto)"></label><input type="text" data-key="wxcity"></div>
+    </div>
+
+    <div class="sec" data-vi="Trợ lý AI" data-en="AI assistant"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Nguồn chat mặc định" data-en="Default chat source"></label><select data-key="chatprovider"><option value="claude">Claude</option><option value="codex">ChatGPT</option><option value="gemini">Gemini</option></select></div>
+      <div class="row"><label data-vi="Dùng Claude để nghĩ câu mới" data-en="Use Claude for fresh lines"></label><div class="sw"><input type="checkbox" data-key="useclaude"><span></span></div></div>
+      <div class="row"><label data-vi="Model Claude" data-en="Claude model"></label><select data-key="claudemodel"><option value="" data-vi="Mặc định" data-en="Default"></option><option value="haiku">haiku</option><option value="sonnet">sonnet</option><option value="opus">opus</option></select></div>
+      <div class="row"><label data-vi="Tự nhận khi copy lỗi Revit" data-en="Notice copied Revit warnings"></label><div class="sw"><input type="checkbox" data-key="clipwatch"><span></span></div></div>
+    </div>
+
+    <div class="sec" data-vi="Mở nhanh & giao diện" data-en="Quick launch & look"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Mở app khi double-click Clawd" data-en="App on double-click"></label><div class="inline"><input type="text" data-key="quickapp" style="min-width:120px"><button class="mini" id="browse" data-vi="Chọn..." data-en="Browse..."></button></div></div>
+      <div class="row"><label data-vi="Cỡ bong bóng (%)" data-en="Bubble size (%)"></label><input type="number" min="50" max="250" data-key="bubblescale"></div>
+      <div class="row"><label data-vi="Độ mờ bong bóng (%)" data-en="Bubble opacity (%)"></label><input type="number" min="30" max="100" data-key="bubbleopacity"></div>
+    </div>
+
+    <div class="sec" data-vi="Cập nhật" data-en="Updates"></div>
+    <div class="card">
+      <div class="row"><label data-vi="Nguồn cập nhật" data-en="Update source"></label><input type="text" data-key="updatesource"></div>
+      <div class="row"><label data-vi="Kiểm tra mỗi" data-en="Check every"></label><div class="inline"><input type="number" min="1" max="1440" data-key="updatecheckmin"><span class="unit" data-vi="phút" data-en="min"></span></div></div>
+    </div>
+  </main>
+  <footer>
+    <button class="btn cancel" id="cancel" data-vi="Hủy" data-en="Cancel"></button>
+    <button class="btn save" id="save" data-vi="Lưu" data-en="Save"></button>
+  </footer>
+</div>
+<script>
+  const host = window.chrome && window.chrome.webview;
+  let en = false;
+  function post(o){ try { host.postMessage(o); } catch(e){} }
+  if (host) host.addEventListener("message", e => handle(e.data));
+
+  function tr(){ document.querySelectorAll("[data-vi]").forEach(el=>{ const t=en?el.getAttribute("data-en"):el.getAttribute("data-vi"); if(t!==null) el.textContent=t; }); }
+
+  function handle(m){
+    if (m.type === "init"){
+      en = m.en;
+      document.getElementById("title").textContent = en ? "Clawd Settings" : "Cài đặt Clawd";
+      document.documentElement.lang = en ? "en" : "vi";
+      const c = m.cfg || {};
+      document.querySelectorAll("[data-key]").forEach(el=>{
+        const k = el.getAttribute("data-key"); if (!(k in c)) return;
+        let v = c[k];
+        if (el.type === "checkbox") el.checked = (v==="1"||v===1||v===true);
+        else if (el.type === "color") el.value = (v && /^#/.test(v)) ? v : "#d97757";
+        else el.value = v;
+      });
+      tr();
+    }
+    else if (m.type === "quickapp"){ const el=document.querySelector('[data-key="quickapp"]'); if(el) el.value = m.path || ""; }
+  }
+
+  function collect(){
+    const cfg = {};
+    document.querySelectorAll("[data-key]").forEach(el=>{
+      const k = el.getAttribute("data-key");
+      cfg[k] = el.type==="checkbox" ? (el.checked?"1":"0") : String(el.value);
+    });
+    return cfg;
+  }
+  document.getElementById("save").onclick = ()=> post({ type:"save", cfg: collect() });
+  document.getElementById("cancel").onclick = ()=> post({ type:"cancel" });
+  document.getElementById("browse").onclick = ()=> post({ type:"browse" });
+
+  post({ type:"ready" });
+</script>
+</body>
+</html>
