@@ -7,6 +7,8 @@
 <style>
   :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
          --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --ok:#27ae7d; --oksoft:#e9f8f1; --bad:#e65353; --badsoft:#fcecec; }
+  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
+         --bg:#201e1c; --card:#282523; --line:#463e39; --ok:#3ddba0; --oksoft:#23382f; --bad:#ff7a7a; --badsoft:#3a2626; }
   *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
   html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
   .app{display:flex;flex-direction:column;height:100vh}
@@ -45,6 +47,7 @@
 <script>
   const DB = "https://clawd-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
   const P = new URLSearchParams(location.search);
+  if (P.get("dark") === "1") document.body.classList.add("dark");
   const NAME = P.get("name") || "Player";
   const SRC = (P.get("src") || "").replace(/\/$/, "");
   const KEY = (P.get("key") || NAME).replace(/[.#$\[\]\/\s]/g, "_") || "player";
