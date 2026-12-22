@@ -6,7 +6,9 @@
 <title>Cài đặt Clawd</title>
 <style>
   :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
-         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; }
+         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --field:#f7f8fa; --off:#cfd4dc; }
+  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
+         --bg:#201e1c; --card:#282523; --line:#463e39; --field:#322e2b; --off:#4a433e; }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
   .app{display:flex;flex-direction:column;height:100vh}
@@ -20,14 +22,14 @@
   .row:first-child{border-top:0}
   .row label{font-size:14.5px;flex:1}
   .row .desc{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-  input[type=text],input[type=time],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-family:inherit;background:#f7f8fa;color:var(--ink);outline:none}
+  input[type=text],input[type=time],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-family:inherit;background:var(--field);color:var(--ink);outline:none}
   input[type=text]:focus,select:focus{border-color:var(--accent)}
-  input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:14px;background:#f7f8fa;color:var(--ink);outline:none;text-align:right}
+  input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:14px;background:var(--field);color:var(--ink);outline:none;text-align:right}
   input[type=text]{min-width:150px}
   input[type=color]{width:46px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;padding:2px}
-  .sw{position:relative;width:44px;height:25px;flex:none}
+  .sw{position:relative;display:inline-block;width:44px;height:25px;flex:none}
   .sw input{opacity:0;width:0;height:0}
-  .sw span{position:absolute;inset:0;background:#cfd4dc;border-radius:25px;transition:.2s;cursor:pointer}
+  .sw span{position:absolute;inset:0;background:var(--off);border-radius:25px;transition:.2s;cursor:pointer}
   .sw span:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
   .sw input:checked + span{background:var(--accent)}
   .sw input:checked + span:before{transform:translateX(19px)}
@@ -35,10 +37,10 @@
   .inline{display:flex;align-items:center;gap:8px}
   .mini{background:var(--soft);color:var(--accent-d);border:0;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
   .mini:hover{background:#f2e1d6}
-  footer{flex:none;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:flex;justify-content:flex-end;gap:10px}
+  footer{flex:none;background:var(--card);border-top:1px solid var(--line);padding:12px 20px;display:flex;justify-content:flex-end;gap:10px}
   .btn{border:0;border-radius:12px;padding:9px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
   .save{background:var(--accent);color:#fff}.save:hover{background:var(--accent-d)}
-  .cancel{background:#eef0f3;color:var(--ink)}
+  .cancel{background:var(--field);color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -50,7 +52,7 @@
       <div class="row"><label data-vi="Tên Clawd gọi bạn" data-en="What Clawd calls you"></label><input type="text" data-key="username"></div>
       <div class="row"><label data-vi="Ngôn ngữ" data-en="Language"></label><select data-key="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div>
       <div class="row"><label data-vi="Cỡ Clawd" data-en="Clawd size"></label><select data-key="size"><option value="3" data-vi="Nhỏ" data-en="Small"></option><option value="4" data-vi="Vừa nhỏ" data-en="Smaller"></option><option value="6" data-vi="Vừa" data-en="Medium"></option><option value="8" data-vi="To" data-en="Large"></option><option value="11" data-vi="Rất to" data-en="Huge"></option></select></div>
-      <div class="row"><label data-vi="Giao diện tối" data-en="Dark look"></label><div class="sw"><input type="checkbox" data-key="darktheme"><span></span></div></div>
+      <div class="row"><label data-vi="Giao diện tối" data-en="Dark look"></label><label class="sw"><input type="checkbox" data-key="darktheme"><span></span></label></div>
       <div class="row"><label data-vi="Màu của Clawd" data-en="Clawd's colour"></label><input type="color" data-key="crabcolor"></div>
     </div>
 
@@ -58,40 +60,40 @@
     <div class="card">
       <div class="row"><label data-vi="Ngủ khi không di chuột sau" data-en="Sleep when idle after"></label><div class="inline"><input type="number" min="10" max="7200" data-key="sleepaftersec"><span class="unit" data-vi="giây" data-en="sec"></span></div></div>
       <div class="row"><label data-vi="Tự đi chỗ khác sau" data-en="Wander off after"></label><div class="inline"><input type="number" min="10" max="7200" data-key="leaveaftersec"><span class="unit" data-vi="giây" data-en="sec"></span></div></div>
-      <div class="row"><label data-vi="Khởi động cùng Windows" data-en="Start with Windows"></label><div class="sw"><input type="checkbox" data-key="startwithwindows"><span></span></div></div>
-      <div class="row"><label data-vi="Nghe thông báo Windows" data-en="Listen to Windows notifications"><span class="desc" data-vi="WhatsApp, Messenger..." data-en="WhatsApp, Messenger..."></span></label><div class="sw"><input type="checkbox" data-key="notifywatch"><span></span></div></div>
+      <div class="row"><label data-vi="Khởi động cùng Windows" data-en="Start with Windows"></label><label class="sw"><input type="checkbox" data-key="startwithwindows"><span></span></label></div>
+      <div class="row"><label data-vi="Nghe thông báo Windows" data-en="Listen to Windows notifications"><span class="desc" data-vi="WhatsApp, Messenger..." data-en="WhatsApp, Messenger..."></span></label><label class="sw"><input type="checkbox" data-key="notifywatch"><span></span></label></div>
     </div>
 
     <div class="sec" data-vi="Nhắc nhở" data-en="Reminders"></div>
     <div class="card">
-      <div class="row"><label data-vi="Bật nhắc nhở" data-en="Reminders on"></label><div class="sw"><input type="checkbox" data-key="reminders"><span></span></div></div>
+      <div class="row"><label data-vi="Bật nhắc nhở" data-en="Reminders on"></label><label class="sw"><input type="checkbox" data-key="reminders"><span></span></label></div>
       <div class="row"><label data-vi="Nhắc Sync mỗi" data-en="Sync reminder every"></label><div class="inline"><input type="number" min="1" max="999" data-key="synceverymin"><span class="unit" data-vi="phút" data-en="min"></span></div></div>
       <div class="row"><label data-vi="Nhắc uống nước mỗi" data-en="Water reminder every"></label><div class="inline"><input type="number" min="1" max="999" data-key="watereverymin"><span class="unit" data-vi="phút" data-en="min"></span></div></div>
-      <div class="row"><label data-vi="Báo giờ mỗi tiếng" data-en="Announce the time hourly"></label><div class="sw"><input type="checkbox" data-key="hourlytime"><span></span></div></div>
+      <div class="row"><label data-vi="Báo giờ mỗi tiếng" data-en="Announce the time hourly"></label><label class="sw"><input type="checkbox" data-key="hourlytime"><span></span></label></div>
     </div>
 
     <div class="sec" data-vi="Lời đùa & mẹo" data-en="Jokes & tips"></div>
     <div class="card">
-      <div class="row"><label data-vi="Kể chuyện cười" data-en="Tell jokes"></label><div class="sw"><input type="checkbox" data-key="jokes"><span></span></div></div>
-      <div class="row"><label data-vi="Gợi ý mẹo Revit" data-en="Share Revit tips"></label><div class="sw"><input type="checkbox" data-key="tips"><span></span></div></div>
+      <div class="row"><label data-vi="Kể chuyện cười" data-en="Tell jokes"></label><label class="sw"><input type="checkbox" data-key="jokes"><span></span></label></div>
+      <div class="row"><label data-vi="Gợi ý mẹo Revit" data-en="Share Revit tips"></label><label class="sw"><input type="checkbox" data-key="tips"><span></span></label></div>
       <div class="row"><label data-vi="Tần suất (phút): từ" data-en="Frequency (min): from"></label><div class="inline"><input type="number" min="1" max="240" data-key="chatterminmin"><span class="unit" data-vi="đến" data-en="to"></span><input type="number" min="1" max="240" data-key="chattermaxmin"></div></div>
     </div>
 
     <div class="sec" data-vi="Lịch hằng ngày & thời tiết" data-en="Daily schedule & weather"></div>
     <div class="card">
-      <div class="row"><label data-vi="Chào buổi sáng lúc" data-en="Morning hello at"></label><div class="inline"><div class="sw"><input type="checkbox" data-key="morninggreet"><span></span></div><input type="time" data-key="morningtime"></div></div>
-      <div class="row"><label data-vi="Nhắc tan làm lúc" data-en="Go-home reminder at"></label><div class="inline"><div class="sw"><input type="checkbox" data-key="leavereminder"><span></span></div><input type="time" data-key="leavetime"></div></div>
-      <div class="row"><label data-vi="Kèm dự báo thời tiết" data-en="Add a weather forecast"></label><div class="sw"><input type="checkbox" data-key="leaveweather"><span></span></div></div>
-      <div class="row"><label data-vi="Tự nhận vị trí (thời tiết)" data-en="Auto-detect location"></label><div class="sw"><input type="checkbox" data-key="wxauto"><span></span></div></div>
+      <div class="row"><label data-vi="Chào buổi sáng lúc" data-en="Morning hello at"></label><div class="inline"><label class="sw"><input type="checkbox" data-key="morninggreet"><span></span></label><input type="time" data-key="morningtime"></div></div>
+      <div class="row"><label data-vi="Nhắc tan làm lúc" data-en="Go-home reminder at"></label><div class="inline"><label class="sw"><input type="checkbox" data-key="leavereminder"><span></span></label><input type="time" data-key="leavetime"></div></div>
+      <div class="row"><label data-vi="Kèm dự báo thời tiết" data-en="Add a weather forecast"></label><label class="sw"><input type="checkbox" data-key="leaveweather"><span></span></label></div>
+      <div class="row"><label data-vi="Tự nhận vị trí (thời tiết)" data-en="Auto-detect location"></label><label class="sw"><input type="checkbox" data-key="wxauto"><span></span></label></div>
       <div class="row"><label data-vi="Thành phố (nếu không tự nhận)" data-en="City (if not auto)"></label><input type="text" data-key="wxcity"></div>
     </div>
 
     <div class="sec" data-vi="Trợ lý AI" data-en="AI assistant"></div>
     <div class="card">
       <div class="row"><label data-vi="Nguồn chat mặc định" data-en="Default chat source"></label><select data-key="chatprovider"><option value="claude">Claude</option><option value="codex">ChatGPT</option><option value="gemini">Gemini</option></select></div>
-      <div class="row"><label data-vi="Dùng Claude để nghĩ câu mới" data-en="Use Claude for fresh lines"></label><div class="sw"><input type="checkbox" data-key="useclaude"><span></span></div></div>
+      <div class="row"><label data-vi="Dùng Claude để nghĩ câu mới" data-en="Use Claude for fresh lines"></label><label class="sw"><input type="checkbox" data-key="useclaude"><span></span></label></div>
       <div class="row"><label data-vi="Model Claude" data-en="Claude model"></label><select data-key="claudemodel"><option value="" data-vi="Mặc định" data-en="Default"></option><option value="haiku">haiku</option><option value="sonnet">sonnet</option><option value="opus">opus</option></select></div>
-      <div class="row"><label data-vi="Tự nhận khi copy lỗi Revit" data-en="Notice copied Revit warnings"></label><div class="sw"><input type="checkbox" data-key="clipwatch"><span></span></div></div>
+      <div class="row"><label data-vi="Tự nhận khi copy lỗi Revit" data-en="Notice copied Revit warnings"></label><label class="sw"><input type="checkbox" data-key="clipwatch"><span></span></label></div>
     </div>
 
     <div class="sec" data-vi="Mở nhanh & giao diện" data-en="Quick launch & look"></div>
@@ -123,6 +125,7 @@
   function handle(m){
     if (m.type === "init"){
       en = m.en;
+      document.body.classList.toggle("dark", !!m.dark);
       document.getElementById("title").textContent = en ? "Clawd Settings" : "Cài đặt Clawd";
       document.documentElement.lang = en ? "en" : "vi";
       const c = m.cfg || {};
