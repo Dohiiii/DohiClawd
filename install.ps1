@@ -31,6 +31,12 @@ Unblock-File $exe -ErrorAction SilentlyContinue
 foreach ($d in 'Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') {
     try { Invoke-WebRequest -Uri "$Base/$d" -OutFile (Join-Path $Target $d) -UseBasicParsing; Unblock-File (Join-Path $Target $d) -ErrorAction SilentlyContinue } catch {}
 }
+# pdftotext (xpdf) cho Clawd Brush doc PDF tieu chuan - tai vao tools\
+try {
+    $toolsDir = Join-Path $Target 'tools'; New-Item -ItemType Directory -Force -Path $toolsDir | Out-Null
+    $pt = Join-Path $toolsDir 'pdftotext.exe'
+    Invoke-WebRequest -Uri "$Base/pdftotext.exe" -OutFile $pt -UseBasicParsing; Unblock-File $pt -ErrorAction SilentlyContinue
+} catch {}
 
 # tro settings vao nguon cap nhat web (giu nguyen cac setting khac)
 $ini = Join-Path $Target 'Clawd.ini'
