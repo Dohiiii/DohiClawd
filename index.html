@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd — thú cưng desktop cho dân BIM / Revit</title>
+<meta name="description" content="Clawd - con cua pixel nhỏ sống trên màn hình, bạn đồng hành cho dân BIM / Revit. Tải miễn phí, tự động cập nhật.">
+<style>
+  :root{
+    --orange:#D97757; --orange-d:#c3603f; --ink:#2b2320; --paper:#faf6f2;
+    --card:#ffffff; --muted:#7a6f68; --line:#ecdfd6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);
+       background:var(--paper);line-height:1.6}
+  a{color:var(--orange-d)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:14px 0;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+  .logo svg{width:34px;height:34px}
+  .langbtn{border:1px solid var(--line);background:var(--card);border-radius:20px;
+           padding:5px 14px;cursor:pointer;font-size:13px;color:var(--muted)}
+  .hero{text-align:center;padding:40px 0 10px}
+  .hero svg{width:120px;height:120px;image-rendering:pixelated;filter:drop-shadow(0 6px 14px rgba(217,119,87,.35))}
+  h1{font-size:40px;margin:16px 0 6px}
+  .tag{font-size:19px;color:var(--muted);margin:0 0 26px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;
+       font-weight:700;font-size:18px;padding:14px 30px;border-radius:12px;
+       box-shadow:0 6px 16px rgba(217,119,87,.4);transition:.15s}
+  .btn:hover{background:var(--orange-d);transform:translateY(-1px)}
+  .ver{font-size:13px;color:var(--muted);margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+        padding:22px 24px;margin:22px 0}
+  .card h2{margin:0 0 12px;font-size:21px}
+  code,.cmd{font-family:'Consolas',monospace;background:#2b2320;color:#f4ece6;
+            border-radius:8px;display:block;padding:14px 16px;font-size:13.5px;
+            overflow-x:auto;white-space:pre-wrap;word-break:break-all;position:relative}
+  .copy{position:absolute;top:8px;right:8px;border:0;background:var(--orange);color:#fff;
+        border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copy:hover{background:var(--orange-d)}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:6px 0}
+  .feat div{display:flex;gap:9px;align-items:flex-start;font-size:15px}
+  .feat b{color:var(--orange-d)}
+  .note{font-size:14px;color:var(--muted)}
+  .warn{background:#fff6ef;border:1px solid #f1d4bf;border-radius:12px;padding:14px 18px;
+        font-size:14px;margin:18px 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:34px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+  .en{display:none}
+  body.en-on .vi{display:none}
+  body.en-on .en{display:initial}
+  .feat div.en{display:none}
+  body.en-on .feat div.en{display:flex}
+  body.en-on .feat div.vi{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <g fill="#D97757">
+          <rect x="4" y="4" width="8" height="5"/><rect x="5" y="3" width="6" height="1"/>
+          <rect x="3" y="5" width="1" height="3"/><rect x="12" y="5" width="1" height="3"/>
+          <rect x="1" y="3" width="2" height="2"/><rect x="13" y="3" width="2" height="2"/>
+          <rect x="0" y="2" width="2" height="2"/><rect x="14" y="2" width="2" height="2"/>
+          <rect x="3" y="9" width="2" height="2"/><rect x="11" y="9" width="2" height="2"/>
+          <rect x="2" y="10" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/>
+          <rect x="6" y="9" width="1" height="3"/><rect x="9" y="9" width="1" height="3"/>
+        </g>
+        <g fill="#2b2320"><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/></g>
+      </svg>
+      Clawd
+    </div>
+    <button class="langbtn" onclick="document.body.classList.toggle('en-on')">EN / VI</button>
+  </header>
+
+  <section class="hero">
+    <svg viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+      <g fill="#D97757">
+        <rect x="4" y="4" width="8" height="5"/><rect x="5" y="3" width="6" height="1"/>
+        <rect x="3" y="5" width="1" height="3"/><rect x="12" y="5" width="1" height="3"/>
+        <rect x="1" y="3" width="2" height="2"/><rect x="13" y="3" width="2" height="2"/>
+        <rect x="0" y="2" width="2" height="2"/><rect x="14" y="2" width="2" height="2"/>
+        <rect x="3" y="9" width="2" height="2"/><rect x="11" y="9" width="2" height="2"/>
+        <rect x="2" y="10" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/>
+        <rect x="6" y="9" width="1" height="3"/><rect x="9" y="9" width="1" height="3"/>
+      </g>
+      <g fill="#2b2320"><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/></g>
+    </svg>
+    <h1>Clawd</h1>
+    <p class="tag"><span class="vi">Chú cua pixel nhỏ sống trên màn hình — bạn đồng hành cho dân BIM / Revit.</span><span class="en">A tiny pixel crab that lives on your screen — a companion for BIM / Revit folks.</span></p>
+    <a class="btn" href="https://Dohiiii.github.io/DohiClawd/Clawd.exe" download><span class="vi">⬇ Tải Clawd.exe</span><span class="en">⬇ Download Clawd.exe</span></a>
+    <div class="ver">v1.4.0 · <span class="vi">cập nhật</span><span class="en">released</span> 2026-12-22 · Windows</div>
+  </section>
+
+  <div class="card">
+    <h2><span class="vi">Cài nhanh (khuyến nghị, không cần quyền admin)</span><span class="en">Quick install (recommended, no admin needed)</span></h2>
+    <p class="note"><span class="vi">Mở <b>PowerShell</b> (bấm Start → gõ "powershell" → Enter), dán dòng dưới và Enter. Cách này cài sạch, không hiện cảnh báo SmartScreen:</span><span class="en">Open <b>PowerShell</b> (Start → type "powershell" → Enter), paste the line below and press Enter. This way installs cleanly with no SmartScreen warning:</span></p>
+    <div class="cmd"><button class="copy" onclick="cp(this)">Copy</button>powershell -ExecutionPolicy Bypass -Command "irm https://Dohiiii.github.io/DohiClawd/install.ps1 | iex"</div>
+    <p class="note"><span class="vi">Clawd sẽ tự chạy cùng Windows và <b>tự động cập nhật</b> mỗi khi có bản mới — bạn không phải tải lại.</span><span class="en">Clawd starts with Windows and <b>auto-updates</b> whenever a new version ships — no re-downloading.</span></p>
+  </div>
+
+  <div class="warn">
+    <span class="vi">⚠ Nếu bạn tải trực tiếp <b>Clawd.exe</b> bằng nút ở trên, Windows có thể hiện <b>"Windows protected your PC"</b> (vì app chưa mua chứng chỉ ký số). Bấm <b>More info → Run anyway</b> là chạy được. Dùng cách "Cài nhanh" ở trên thì không gặp cảnh báo này.</span>
+    <span class="en">⚠ If you download <b>Clawd.exe</b> directly with the button above, Windows may show <b>"Windows protected your PC"</b> (the app isn't code-signed yet). Click <b>More info → Run anyway</b>. The "Quick install" above avoids this warning.</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="vi">Clawd làm được gì</span><span class="en">What Clawd does</span></h2>
+    <div class="feat">
+      <div class="vi"><b>🦀</b><span>Bò, bay, nhảy quanh màn hình, mượt ~60fps; click để tương tác.</span></div>
+      <div class="en"><b>🦀</b><span>Crawls, flies and hops around your screen at ~60fps; click to interact.</span></div>
+      <div class="vi"><b>💬</b><span>Nói câu vui, nhắc uống nước/nghỉ ngơi; câu mới lấy từ Claude, không lặp.</span></div>
+      <div class="en"><b>💬</b><span>Chatty one-liners, water/break reminders; fresh non-repeating lines from Claude.</span></div>
+      <div class="vi"><b>📋</b><span>Copy một cảnh báo Revit → Clawd giải thích giúp.</span></div>
+      <div class="en"><b>📋</b><span>Copy a Revit warning → Clawd explains it for you.</span></div>
+      <div class="vi"><b>🎨</b><span>Đổi màu thân Clawd, khởi động cùng Windows, chuột giữa tạm dừng.</span></div>
+      <div class="en"><b>🎨</b><span>Recolor Clawd, start with Windows, middle-click to pause.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="vi">Yêu cầu</span><span class="en">Requirements</span></h2>
+    <p class="note"><span class="vi">Windows 10/11 · .NET Framework 4.x (có sẵn trên Windows) · không cần quyền admin.</span><span class="en">Windows 10/11 · .NET Framework 4.x (ships with Windows) · no admin rights needed.</span></p>
+  </div>
+
+  <footer>
+    <div class="vi">Clawd — powered by Claude · © 2026 Đỗ Công Hiếu. Phần mềm riêng, giữ mọi quyền.</div>
+    <div class="en">Clawd — powered by Claude · © 2026 Do Cong Hieu. Proprietary software, all rights reserved.</div>
+    <div style="margin-top:6px;font-size:11px">SHA-256: 2f9a4c6bcf53bdf7b3e4f7c5dd521f47492839508021b8fb509cb45ef4ee748b</div>
+  </footer>
+</div>
+<script>
+function cp(b){var t=b.parentNode.textContent.replace(/^Copy/,'').trim();
+  navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='✓ Copied';setTimeout(function(){b.textContent=o},1500)});}
+</script>
+</body>
+</html>
