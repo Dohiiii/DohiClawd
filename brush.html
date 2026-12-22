@@ -33,6 +33,9 @@
   .verdict{display:inline-block;padding:3px 13px;border-radius:999px;font-weight:700;font-size:14px}
   .verdict.pass{background:var(--oksoft);color:var(--ok)} .verdict.fail{background:var(--badsoft);color:var(--bad)}
   .verdict.na{background:#fff6e9;color:#b5730f}
+  .srcbadge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .srcbadge.mem{background:var(--oksoft);color:var(--ok)}
+  .srcbadge.doc{background:var(--soft);color:var(--accent-d)}
   .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}
   .typing{display:inline-flex;gap:5px;padding:6px 0}
   .typing span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
@@ -94,12 +97,15 @@
     }
     return html;
   }
-  function showResult(markdown){
+  function showResult(markdown, source){
+    let badge="";
+    if(source==="mem") badge='<div class="srcbadge mem">\u26A1 '+(en?"from memory (fast)":"từ bộ nhớ (nhanh)")+'</div>';
+    else if(source==="doc") badge='<div class="srcbadge doc">\uD83D\uDCD6 '+(en?"looked up docs · remembered":"tra tài liệu · đã ghi nhớ")+'</div>';
     let html=md(markdown)
       .replace(/\b(PASS|ĐẠT)\b/g,'<span class="verdict pass">$1</span>')
       .replace(/\b(FAIL|KHÔNG ĐẠT)\b/g,'<span class="verdict fail">$1</span>')
       .replace(/(KHÔNG ĐỦ THÔNG TIN|NOT ENOUGH INFO)/g,'<span class="verdict na">$1</span>');
-    result.innerHTML=html;
+    result.innerHTML=badge+html;
   }
 
   function handle(m){
@@ -119,7 +125,7 @@
       else if(!m.standards){ banner.className="banner"; banner.textContent = en?"No standard files yet - add them in Clawd Settings.":"Chưa có file tiêu chuẩn - thêm trong Cài đặt Clawd."; }
       hint.textContent = en?"Type a request or tap a chip to check.":"Nhập yêu cầu hoặc bấm 1 nút để kiểm tra.";
     }
-    else if(m.type==="answer"){ busy=false; go.disabled=false; showResult(m.text); }
+    else if(m.type==="answer"){ busy=false; go.disabled=false; showResult(m.text, m.source); }
     else if(m.type==="error"){ busy=false; go.disabled=false; result.innerHTML='<div class="banner err">'+(en?"Error: ":"Lỗi: ")+esc(m.text)+'</div>'; }
   }
 
