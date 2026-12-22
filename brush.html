@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd Brush</title>
+<style>
+  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
+         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --field:#f7f8fa; --codebg:#eef0f3;
+         --ok:#27ae7d; --oksoft:#e9f8f1; --bad:#e65353; --badsoft:#fcecec; --warn:#f0a03c; }
+  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
+         --bg:#201e1c; --card:#282523; --line:#463e39; --field:#322e2b; --codebg:#3a3430;
+         --ok:#3ddba0; --oksoft:#23382f; --bad:#ff7a7a; --badsoft:#3a2626; }
+  *{box-sizing:border-box}
+  html{color-scheme:light} body.dark{color-scheme:dark}
+  html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:flex;flex-direction:column;height:100vh}
+  header{background:var(--accent);color:#fff;padding:0 16px;height:54px;display:flex;align-items:center;gap:10px;flex:none}
+  header h1{font-size:16px;margin:0;font-weight:600;flex:1}
+  .mini{background:rgba(255,255,255,.92);color:var(--accent-d);border:0;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  main{flex:1;overflow-y:auto;padding:14px 16px}
+  .shot{width:100%;max-height:230px;object-fit:contain;background:var(--field);border:1px solid var(--line);border-radius:12px;display:block}
+  .banner{margin-top:10px;background:var(--badsoft);color:var(--bad);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
+  .banner.warn{background:#fff6e9;color:#b5730f}
+  body.dark .banner.warn{background:#3a2e1c;color:#f0b062}
+  .result{margin-top:14px;font-size:15px;line-height:1.55}
+  .result p{margin:.5em 0}.result ul,.result ol{margin:.5em 0;padding-left:1.3em}.result li{margin:.25em 0}
+  .result strong{font-weight:700}
+  .result code{background:var(--codebg);border-radius:5px;padding:1px 5px;font-family:Consolas,monospace;font-size:.9em}
+  .result pre{background:#2b2320;color:#f4ece6;border-radius:9px;padding:11px 13px;overflow-x:auto;font-size:13px}
+  .result table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:14px}
+  .result th,.result td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  .result th{background:var(--soft)}
+  .verdict{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px;margin:2px 0}
+  .verdict.pass{background:var(--oksoft);color:var(--ok)} .verdict.fail{background:var(--badsoft);color:var(--bad)}
+  .verdict.na{background:#fff6e9;color:#b5730f}
+  .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
+  .typing{display:inline-flex;gap:5px;padding:6px 0}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  footer{flex:none;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+  .chip{background:var(--soft);color:var(--accent-d);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .chip:hover{background:var(--accent);color:#fff}
+  .ask{display:flex;gap:9px;align-items:flex-end}
+  textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;max-height:110px;background:var(--field);color:var(--ink);outline:none}
+  textarea:focus{border-color:var(--accent)}
+  .send{flex:none;background:var(--accent);color:#fff;border:0;border-radius:12px;width:50px;height:44px;font-size:18px;cursor:pointer}
+  .send:hover{background:var(--accent-d)} .send:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1 id="title">Clawd Brush</h1><button class="mini" id="std"></button></header>
+  <main id="main">
+    <img class="shot" id="shot" alt="capture">
+    <div id="banner"></div>
+    <div class="result" id="result"><div class="hint" id="hint"></div></div>
+  </main>
+  <footer>
+    <div class="chips" id="chips"></div>
+    <div class="ask">
+      <textarea id="input" rows="1"></textarea>
+      <button class="send" id="send">&#10148;</button>
+    </div>
+  </footer>
+</div>
+<script>
+  const host = window.chrome && window.chrome.webview;
+  const main=document.getElementById("main"), shot=document.getElementById("shot"),
+        banner=document.getElementById("banner"), result=document.getElementById("result"),
+        hint=document.getElementById("hint"), input=document.getElementById("input"),
+        send=document.getElementById("send"), chipsEl=document.getElementById("chips"),
+        title=document.getElementById("title"), stdBtn=document.getElementById("std");
+  let en=false, busy=false;
+  function post(o){ try{ host.postMessage(o); }catch(e){} }
+  if (host) host.addEventListener("message", e => handle(e.data));
+
+  function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function md(src){
+    src=String(src).replace(/\r/g,"");
+    const blocks=src.split(/\n{2,}/).map(b=>b.trim()).filter(Boolean);
+    const inline=t=>esc(t)
+      .replace(/`([^`]+)`/g,(m,c)=>"\u0001"+c+"\u0002")
+      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+      .replace(/\u0001([\s\S]*?)\u0002/g,"<code>$1</code>");
+    let html="";
+    for(let b of blocks){
+      if(/^\|.*\|/.test(b) && b.indexOf("\n")>0){
+        const rows=b.split("\n").filter(r=>r.includes("|"));
+        const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+        let t="<table>"; rows.forEach((r,i)=>{ if(/^\s*\|?[\s:|-]+\|?\s*$/.test(r)) return;
+          const tag=i===0?"th":"td"; t+="<tr>"+cells(r).map(c=>"<"+tag+">"+inline(c)+"</"+tag+">").join("")+"</tr>"; });
+        html+=t+"</table>"; continue;
+      }
+      const lines=b.split("\n");
+      if(lines.every(l=>/^\s*[-*]\s+/.test(l))){ html+="<ul>"+lines.map(l=>"<li>"+inline(l.replace(/^\s*[-*]\s+/,""))+"</li>").join("")+"</ul>"; continue; }
+      const h=b.match(/^(#{1,4})\s+(.*)$/); if(h){ html+="<p><strong>"+inline(h[2])+"</strong></p>"; continue; }
+      html+="<p>"+inline(b).replace(/\n/g,"<br>")+"</p>";
+    }
+    return html;
+  }
+  // colour the PASS/FAIL verdict word
+  function decorate(){
+    result.querySelectorAll("strong").forEach(s=>{
+      const t=s.textContent.toUpperCase();
+      s.parentNode.querySelectorAll ? null : null;
+    });
+    result.innerHTML = result.innerHTML
+      .replace(/\b(PASS|ĐẠT|DAT)\b/g,'<span class="verdict pass">$1</span>')
+      .replace(/\b(FAIL|KHÔNG ĐẠT|KHONG DAT)\b/g,'<span class="verdict fail">$1</span>')
+      .replace(/(KHÔNG ĐỦ THÔNG TIN|NOT ENOUGH INFO|KHONG DU THONG TIN)/g,'<span class="verdict na">$1</span>');
+  }
+
+  function handle(m){
+    if(m.type==="init"){
+      en=m.en; document.body.classList.toggle("dark", !!m.dark);
+      document.documentElement.lang = en?"en":"vi";
+      title.textContent = en?"Clawd Brush - drawing check":"Clawd Brush - kiểm tra bản vẽ";
+      stdBtn.textContent = en?"Standards folder":"Thư mục tiêu chuẩn";
+      input.placeholder = en?"What should I check? e.g. railing height vs BCA code":"Cần kiểm gì? vd: chiều cao railing theo BCA code";
+      if(m.img) shot.src=m.img; else shot.style.display="none";
+      const presets = en
+        ? ["Check headroom here","Check clearance","Railing height vs code","Check drawing naming","Fire rating / egress width"]
+        : ["Check headroom chỗ này","Check clearance","Chiều cao railing theo code","Kiểm tra naming bản vẽ","Chiều rộng thoát hiểm / fire rating"];
+      chipsEl.innerHTML=""; presets.forEach(p=>{ const c=document.createElement("button"); c.className="chip"; c.textContent=p; c.onclick=()=>{ input.value=p; ask(); }; chipsEl.appendChild(c); });
+      if(!m.claude){ banner.className="banner"; banner.textContent = en?"Needs Claude (Pro/Code) signed in to run checks.":"Cần đăng nhập Claude (Pro/Code) để chạy kiểm tra."; }
+      else if(!m.standards){ banner.className="banner warn"; banner.innerHTML = (en?"No standard files yet - drop BCA / naming files into the ":"Chưa có file tiêu chuẩn - thả file BCA / naming vào ")+'<b>'+(en?"Standards folder":"Thư mục tiêu chuẩn")+'</b>.'; }
+      hint.textContent = en?"Type a request or tap a chip to check this region.":"Nhập yêu cầu hoặc bấm 1 nút để kiểm vùng này.";
+    }
+    else if(m.type==="answer"){ busy=false; send.disabled=false; result.innerHTML=md(m.text); decorate(); }
+    else if(m.type==="error"){ busy=false; send.disabled=false; result.innerHTML='<div class="banner">'+(en?"Error: ":"Lỗi: ")+esc(m.text)+'</div>'; }
+  }
+
+  function ask(){
+    const t=input.value.trim(); if(!t||busy) return;
+    busy=true; send.disabled=true;
+    result.innerHTML='<div class="typing"><span></span><span></span><span></span></div><p style="color:var(--muted);font-size:13px">'+(en?"Reading the drawing & checking standards...":"Đang đọc bản vẽ & tra tiêu chuẩn...")+'</p>';
+    post({type:"ask", text:t});
+  }
+  send.onclick=ask;
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); ask(); } });
+  input.addEventListener("input", ()=>{ input.style.height="auto"; input.style.height=Math.min(110,input.scrollHeight)+"px"; });
+  stdBtn.onclick=()=>post({type:"standards"});
+  post({type:"ready"});
+</script>
+</body>
+</html>
