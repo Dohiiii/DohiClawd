@@ -84,3 +84,13 @@ Sự khác biệt chính giữa "Sheet" và "View" trong Revit là gì? | Sheet 
 Trong Revit, "Schedule" được sử dụng để làm gì? | Thống kê và liệt kê thông tin các đối tượng trong mô hình | Lên lịch họp dự án | Tính toán kết cấu | Mô phỏng ánh sáng | 0
 "Type Parameter" trong Revit khác "Instance Parameter" ở điểm nào? | Type áp dụng cho tất cả đối tượng cùng loại, Instance chỉ cho từng đối tượng riêng | Type dùng cho cửa, Instance dùng cho tường | Type là số, Instance là chữ | Không có sự khác biệt | 0
 Trong BIM, "Coordination Model" là gì? | Mô hình tổng hợp các bộ môn để phối hợp thiết kế | Mô hình chỉ có kiến trúc | Bản vẽ 2D tổng hợp | Phần mềm quản lý dự án | 0
+Trong quy trình BIM, "4D BIM" bổ sung yếu tố nào vào mô hình 3D? | Thời gian thi công | Chi phí dự án | Thông tin bảo trì | Năng lượng tiêu thụ | 0
+MEP trong xây dựng là viết tắt của cụm từ nào? | Material, Equipment, Production | Mechanical, Electrical, Plumbing | Management, Engineering, Planning | Modeling, Estimation, Procurement | 1
+Trong Revit, "Central File" trong môi trường Worksharing có vai trò gì? | File dự phòng tự động | File chính trên server để nhiều người cùng làm việc | File xuất bản vẽ PDF | File chứa thư viện family | 1
+Trong Revit, "Annotation" element khác "Model" element ở điểm chính nào? | Annotation chỉ dùng màu đen trắng | Annotation chỉ hiển thị trên bản vẽ 2D, không tồn tại trong không gian 3D | Annotation không thể xóa được | Annotation tự động cập nhật khi đổi view | 1
+"As-built" model trong BIM là mô hình thể hiện điều gì? | Thiết kế ban đầu của công trình | Phương án thiết kế được duyệt | Hiện trạng thực tế sau khi thi công xong | Mô hình dùng để đấu thầu | 2
+Trong Revit, chức năng "Purge Unused" dùng để làm gì? | Xóa các view không sử dụng | Xóa các element chưa gán vật liệu | Xóa các family, type không sử dụng trong dự án | Xóa các workset trống | 2
+Trong Revit, "Detail Level" của view gồm các mức nào? | Low, Medium, High | Draft, Normal, Final | Coarse, Medium, Fine | Simple, Standard, Complex | 2
+BEP trong quy trình BIM là viết tắt của gì? | Building Element Properties | BIM Execution Plan | Base Engineering Package | Bilateral Exchange Protocol | 1
+Trong Revit, "Section Box" ở view 3D dùng để làm gì? | Tạo mặt cắt 2D tự động | Cắt giới hạn vùng hiển thị của mô hình 3D | Xuất bản vẽ ra sheet | Đo kích thước mô hình | 1
+CDE (Common Data Environment) trong BIM là gì? | Phần mềm phát hiện xung đột | Tiêu chuẩn đặt tên file | Môi trường dữ liệu chung để lưu trữ và chia sẻ thông tin dự án | Công cụ chuyển đổi định dạng IFC | 2
