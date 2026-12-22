@@ -10,11 +10,13 @@
   body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
          --bg:#201e1c; --card:#282523; --line:#463e39; --field:#322e2b; --codebg:#3a3430; }
   *{box-sizing:border-box}
+  html{color-scheme:light}
+  body.dark{color-scheme:dark}
   html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
   .app{display:flex;flex-direction:column;height:100vh}
   header{background:var(--accent);color:#fff;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;flex:none}
   header h1{font-size:17px;margin:0;font-weight:600;flex:1}
-  select{border:0;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit;background:rgba(255,255,255,.9);color:var(--ink);font-weight:600;cursor:pointer}
+  select{border:0;border-radius:9px;padding:6px 12px;font-size:14px;font-family:inherit;background:#fff;color:#1a1e2a;font-weight:600;cursor:pointer;min-width:120px}
   main{flex:1;overflow-y:auto;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px}
   .row{display:flex}
   .row.me{justify-content:flex-end}
