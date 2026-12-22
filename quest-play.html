@@ -53,7 +53,7 @@
   const NAME = P.get("name") || "Player";
   const SRC = (P.get("src") || "").replace(/\/$/, "");
   const KEY = (P.get("key") || NAME).replace(/[.#$\[\]\/\s]/g, "_") || "player";
-  const SEC = 7, COUNT = 10, PER = 10, OPEN_FROM = 13, OPEN_TO = 16;
+  const SEC = 7, COUNT = 10, PER = 10, OPEN_FROM = 13, OPEN_TO = 20;
 
   const main = document.getElementById("main"), progEl = document.getElementById("prog"),
         metaEl = document.getElementById("meta"), scoreEl = document.getElementById("score"),
@@ -78,11 +78,11 @@
   async function start(){
     const now = new Date();
     if (now.getHours() < OPEN_FROM || now.getHours() >= OPEN_TO){
-      msg('<div class="big">13h - 16h</div><p>Clawd Quest mở lúc 1-4 giờ chiều.</p><p class="sub">Quay lại giờ đó nhé!</p>'); return;
+      msg('<div class="big">13h - 20h</div><p>Clawd Quest mở lúc 1 giờ chiều đến 8 giờ tối.</p><p class="sub">Quay lại giờ đó nhé!</p>'); return;
     }
     const last = localStorage.getItem("clawdquest_done");
     if (last && last.split("|")[0] === todayStr()){
-      msg('<p>Hôm nay bạn chơi rồi 🎉</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">Mai (13-16h) quay lại để leo bảng xếp hạng!</p>'); return;
+      msg('<p>Hôm nay bạn chơi rồi 🎉</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">Mai (13-20h) quay lại để leo bảng xếp hạng!</p>'); return;
     }
     let txt="";
     try { const r = await fetch(SRC + "/quest.txt?t=" + Date.now(), {cache:"no-store"}); txt = await r.text(); } catch(e){}
@@ -130,7 +130,7 @@
     function finish(){
       progEl.style.width="100%"; metaEl.textContent="Xong"; titleEl.textContent="Hoàn thành!";
       const secs = Math.round(totalTime);
-      msg('<p>Bạn được</p><div class="big">'+score+'/100</div><p class="sub">Thời gian: '+secs+'s · mai (13-16h) quay lại để leo bảng xếp hạng nhé!</p>');
+      msg('<p>Bạn được</p><div class="big">'+score+'/100</div><p class="sub">Thời gian: '+secs+'s · mai (13-20h) quay lại để leo bảng xếp hạng nhé!</p>');
       localStorage.setItem("clawdquest_done", todayStr()+"|"+score);
       submit(score, secs);
     }
