@@ -27,6 +27,10 @@ Write-Host "Dang tai Clawd tu $Base ..."
 Invoke-WebRequest -Uri "$Base/Clawd.exe" -OutFile $exe -UseBasicParsing
 # bo "mark of the web" de khong bi SmartScreen chan khi mo (day la app do chinh nguoi dung chon cai)
 Unblock-File $exe -ErrorAction SilentlyContinue
+# thu vien WebView2 (Chromium) cho giao dien net - tai neu co tren server
+foreach ($d in 'Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') {
+    try { Invoke-WebRequest -Uri "$Base/$d" -OutFile (Join-Path $Target $d) -UseBasicParsing; Unblock-File (Join-Path $Target $d) -ErrorAction SilentlyContinue } catch {}
+}
 
 # tro settings vao nguon cap nhat web (giu nguyen cac setting khac)
 $ini = Join-Path $Target 'Clawd.ini'
