@@ -50,6 +50,8 @@
   const DB = "https://clawd-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
   const P = new URLSearchParams(location.search);
   if (P.get("dark") === "1") document.body.classList.add("dark");
+  const EN = P.get("en") === "1";                 // company rule: English on Fridays
+  function T(vi,en){ return EN ? en : vi; }
   const NAME = P.get("name") || "Player";
   const SRC = (P.get("src") || "").replace(/\/$/, "");
   const KEY = (P.get("key") || NAME).replace(/[.#$\[\]\/\s]/g, "_") || "player";
@@ -59,6 +61,8 @@
         metaEl = document.getElementById("meta"), scoreEl = document.getElementById("score"),
         titleEl = document.getElementById("title");
   document.getElementById("lead").onclick = () => { if (SRC) location.href = SRC + "/leaderboard.html"; };
+  document.getElementById("lead").textContent = T("Bảng xếp hạng","Leaderboard");
+  document.documentElement.lang = EN ? "en" : "vi";
 
   function pad(n){ return String(n).padStart(2,"0"); }
   function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
@@ -78,29 +82,30 @@
   async function start(){
     const now = new Date();
     if (now.getHours() < OPEN_FROM || now.getHours() >= OPEN_TO){
-      msg('<div class="big">13h - 20h</div><p>Clawd Quest mở lúc 1 giờ chiều đến 8 giờ tối.</p><p class="sub">Quay lại giờ đó nhé!</p>'); return;
+      msg('<div class="big">13h - 20h</div><p>'+T('Clawd Quest mở lúc 1 giờ chiều đến 8 giờ tối.','Clawd Quest is open 1:00-8:00 PM.')+'</p><p class="sub">'+T('Quay lại giờ đó nhé!','Come back then!')+'</p>'); return;
     }
     const last = localStorage.getItem("clawdquest_done");
     if (last && last.split("|")[0] === todayStr()){
-      msg('<p>Hôm nay bạn chơi rồi 🎉</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">Mai (13-20h) quay lại để leo bảng xếp hạng!</p>'); return;
+      msg('<p>'+T('Hôm nay bạn chơi rồi 🎉','You already played today 🎉')+'</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">'+T('Mai (13-20h) quay lại để leo bảng xếp hạng!','Come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>'); return;
     }
+    main.innerHTML = '<div class="center"><p>'+T('Đang tải câu hỏi...','Loading questions...')+'</p></div>';
     let txt="";
     try { const r = await fetch(SRC + "/quest.txt?t=" + Date.now(), {cache:"no-store"}); txt = await r.text(); } catch(e){}
     const pool = txt.split("\n").map(l=>l.trim().split("|")).filter(p=>p.length===6 && p[0].length>3)
                     .map(p=>({q:p[0].trim(),o:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],a:+p[5]}));
-    if (!pool.length){ msg('<p>Chưa tải được câu hỏi hôm nay.</p><p class="sub">Thử lại sau nhé.</p>'); return; }
+    if (!pool.length){ msg('<p>'+T('Chưa tải được câu hỏi hôm nay.','Could not load today\'s questions.')+'</p><p class="sub">'+T('Thử lại sau nhé.','Try again later.')+'</p>'); return; }
     runQuiz(pickForDay(pool, COUNT));
   }
 
   function runQuiz(qs){
     let at=0, score=0, totalTime=0, timer=null, deadline=0, answered=false;
 
-    function showScore(){ scoreEl.textContent = "Điểm: " + score + "/100"; }
+    function showScore(){ scoreEl.textContent = T("Điểm: ","Score: ") + score + "/100"; }
     function tick(){
       const rem = (deadline - Date.now())/1000;
       progEl.style.width = Math.max(0, rem/SEC*100) + "%";
       progEl.style.background = rem < SEC*0.3 ? "#e65353" : (rem < SEC*0.55 ? "#f0a03c" : "#cd6a4a");
-      metaEl.textContent = "Câu " + (at+1) + "/" + qs.length + "  ·  " + Math.max(0,Math.ceil(rem)) + "s";
+      metaEl.textContent = T("Câu ","Q ") + (at+1) + "/" + qs.length + "  ·  " + Math.max(0,Math.ceil(rem)) + "s";
       if (rem <= 0){ clearInterval(timer); lock(-1); }
     }
     function render(){
@@ -124,13 +129,13 @@
       if (choice === q.a){ score += PER; els[choice].classList.add("correct"); }
       else { if (choice>=0) els[choice].classList.add("wrong"); els[q.a].classList.add("correct");
              els.forEach((e,i)=>{ if(i!==q.a && i!==choice) e.classList.add("dim"); }); }
-      scoreEl.textContent = (choice<0 ? "Hết giờ! " : "") + "Điểm: " + score + "/100";
+      scoreEl.textContent = (choice<0 ? T("Hết giờ! ","Time's up! ") : "") + T("Điểm: ","Score: ") + score + "/100";
       setTimeout(()=>{ at++; render(); }, 1050);
     }
     function finish(){
-      progEl.style.width="100%"; metaEl.textContent="Xong"; titleEl.textContent="Hoàn thành!";
+      progEl.style.width="100%"; metaEl.textContent=T("Xong","Done"); titleEl.textContent=T("Hoàn thành!","Finished!");
       const secs = Math.round(totalTime);
-      msg('<p>Bạn được</p><div class="big">'+score+'/100</div><p class="sub">Thời gian: '+secs+'s · mai (13-20h) quay lại để leo bảng xếp hạng nhé!</p>');
+      msg('<p>'+T('Bạn được','You scored')+'</p><div class="big">'+score+'/100</div><p class="sub">'+T('Thời gian: '+secs+'s · mai (13-20h) quay lại để leo bảng xếp hạng nhé!','Time: '+secs+'s · come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>');
       localStorage.setItem("clawdquest_done", todayStr()+"|"+score);
       submit(score, secs);
     }
