@@ -10,6 +10,8 @@
   body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
          --bg:#201e1c; --card:#282523; --line:#463e39; --field:#322e2b; --off:#4a433e; }
   *{box-sizing:border-box}
+  html{color-scheme:light}
+  body.dark{color-scheme:dark}
   html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
   .app{display:flex;flex-direction:column;height:100vh}
   header{background:var(--accent);color:#fff;padding:14px 20px;flex:none}
@@ -21,6 +23,7 @@
   .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 15px;border-top:1px solid var(--line)}
   .row:first-child{border-top:0}
   .row label{font-size:14.5px;flex:1}
+  .row label.sw{flex:0 0 44px}
   .row .desc{display:block;color:var(--muted);font-size:12px;margin-top:2px}
   input[type=text],input[type=time],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-family:inherit;background:var(--field);color:var(--ink);outline:none}
   input[type=text]:focus,select:focus{border-color:var(--accent)}
