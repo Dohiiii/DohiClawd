@@ -1,0 +1,50 @@
+# =====================================================================
+#  Clawd web installer  -  KHONG can quyen admin.
+#  Nguoi dung chay 1 dong (mo PowerShell va dan vao):
+#    powershell -ExecutionPolicy Bypass -Command "irm https://Dohiiii.github.io/DohiClawd/install.ps1 | iex"
+#  - tai Clawd.exe tu web ve %LOCALAPPDATA%\Clawd
+#  - tro updateSource vao web -> tu dong cap nhat sau nay
+#  - chay cung Windows (Startup shortcut) va mo luon
+# =====================================================================
+param(
+    [string]$Target = (Join-Path $env:LOCALAPPDATA 'Clawd'),
+    [switch]$NoStartup    # khong them shortcut khoi dong cung Windows
+)
+$ErrorActionPreference = 'Stop'
+$Base = 'https://Dohiiii.github.io/DohiClawd'
+$utf8 = New-Object System.Text.UTF8Encoding $false
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072   # TLS 1.2
+
+New-Item -ItemType Directory -Force -Path $Target | Out-Null
+
+# dung Clawd dang chay tu thu muc nay de thay the duoc exe
+Get-Process Clawd -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -and $_.Path -like "$Target*" } |
+    ForEach-Object { $_.CloseMainWindow() | Out-Null; Start-Sleep 1; if (-not $_.HasExited) { $_.Kill() } }
+
+$exe = Join-Path $Target 'Clawd.exe'
+Write-Host "Dang tai Clawd tu $Base ..."
+Invoke-WebRequest -Uri "$Base/Clawd.exe" -OutFile $exe -UseBasicParsing
+# bo "mark of the web" de khong bi SmartScreen chan khi mo (day la app do chinh nguoi dung chon cai)
+Unblock-File $exe -ErrorAction SilentlyContinue
+
+# tro settings vao nguon cap nhat web (giu nguyen cac setting khac)
+$ini = Join-Path $Target 'Clawd.ini'
+$lines = @()
+if (Test-Path $ini) { $lines = @(Get-Content $ini -Encoding UTF8 | Where-Object { $_ -notmatch '^\s*updateSource\s*=' }) }
+$lines += "updateSource=$Base"
+[IO.File]::WriteAllLines($ini, [string[]]$lines, $utf8)
+
+# khoi dong cung Windows
+if (-not $NoStartup) {
+    $startup = [Environment]::GetFolderPath('Startup')
+    $sh = New-Object -ComObject WScript.Shell
+    $lnk = $sh.CreateShortcut((Join-Path $startup 'Clawd.lnk'))
+    $lnk.TargetPath = $exe
+    $lnk.WorkingDirectory = $Target
+    $lnk.Save()
+}
+
+Start-Process $exe -WorkingDirectory $Target
+Write-Host "Xong! Clawd da cai vao $Target va dang chay."
+Write-Host "Tu gio Clawd tu dong cap nhat tu $Base"
