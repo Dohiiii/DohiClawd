@@ -39,10 +39,22 @@ if (Test-Path $ini) { $lines = @(Get-Content $ini -Encoding UTF8 | Where-Object 
 $lines += "updateSource=$Base"
 [IO.File]::WriteAllLines($ini, [string[]]$lines, $utf8)
 
+$sh = New-Object -ComObject WScript.Shell
+
+# shortcut trong Start Menu -> go "Clawd" o thanh tim kiem Windows la ra
+try {
+    $progs = [Environment]::GetFolderPath('Programs')
+    $sm = $sh.CreateShortcut((Join-Path $progs 'Clawd.lnk'))
+    $sm.TargetPath = $exe
+    $sm.WorkingDirectory = $Target
+    $sm.IconLocation = "$exe,0"
+    $sm.Description = 'Clawd - con cua desktop / desktop pet'
+    $sm.Save()
+} catch {}
+
 # khoi dong cung Windows
 if (-not $NoStartup) {
     $startup = [Environment]::GetFolderPath('Startup')
-    $sh = New-Object -ComObject WScript.Shell
     $lnk = $sh.CreateShortcut((Join-Path $startup 'Clawd.lnk'))
     $lnk.TargetPath = $exe
     $lnk.WorkingDirectory = $Target
