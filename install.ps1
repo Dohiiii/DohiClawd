@@ -1,7 +1,7 @@
 # =====================================================================
 #  Clawd web installer  -  KHONG can quyen admin.
 #  Nguoi dung chay 1 dong (mo PowerShell va dan vao):
-#    powershell -ExecutionPolicy Bypass -Command "irm https://Dohiiii.github.io/DohiClawd/install.ps1 | iex"
+#    powershell -ExecutionPolicy Bypass -Command "irm https://dohiiii.github.io/DohiClawd/install.ps1 | iex"
 #  - tai Clawd.exe tu web ve %LOCALAPPDATA%\Clawd
 #  - tro updateSource vao web -> tu dong cap nhat sau nay
 #  - chay cung Windows (Startup shortcut) va mo luon
@@ -11,7 +11,7 @@ param(
     [switch]$NoStartup    # khong them shortcut khoi dong cung Windows
 )
 $ErrorActionPreference = 'Stop'
-$Base = 'https://Dohiiii.github.io/DohiClawd'
+$Base = 'https://dohiiii.github.io/DohiClawd'
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072   # TLS 1.2
 
