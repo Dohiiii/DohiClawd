@@ -1,10 +1,10 @@
-Trong quy trình BIM, "4D BIM" bổ sung yếu tố nào vào mô hình 3D? | Thời gian thi công | Chi phí dự án | Thông tin bảo trì | Năng lượng tiêu thụ | 0
-MEP trong xây dựng là viết tắt của cụm từ nào? | Material, Equipment, Production | Mechanical, Electrical, Plumbing | Management, Engineering, Planning | Modeling, Estimation, Procurement | 1
-Trong Revit, "Central File" trong môi trường Worksharing có vai trò gì? | File dự phòng tự động | File chính trên server để nhiều người cùng làm việc | File xuất bản vẽ PDF | File chứa thư viện family | 1
-Trong Revit, "Annotation" element khác "Model" element ở điểm chính nào? | Annotation chỉ dùng màu đen trắng | Annotation chỉ hiển thị trên bản vẽ 2D, không tồn tại trong không gian 3D | Annotation không thể xóa được | Annotation tự động cập nhật khi đổi view | 1
-"As-built" model trong BIM là mô hình thể hiện điều gì? | Thiết kế ban đầu của công trình | Phương án thiết kế được duyệt | Hiện trạng thực tế sau khi thi công xong | Mô hình dùng để đấu thầu | 2
-Trong Revit, chức năng "Purge Unused" dùng để làm gì? | Xóa các view không sử dụng | Xóa các element chưa gán vật liệu | Xóa các family, type không sử dụng trong dự án | Xóa các workset trống | 2
-Trong Revit, "Detail Level" của view gồm các mức nào? | Low, Medium, High | Draft, Normal, Final | Coarse, Medium, Fine | Simple, Standard, Complex | 2
-BEP trong quy trình BIM là viết tắt của gì? | Building Element Properties | BIM Execution Plan | Base Engineering Package | Bilateral Exchange Protocol | 1
-Trong Revit, "Section Box" ở view 3D dùng để làm gì? | Tạo mặt cắt 2D tự động | Cắt giới hạn vùng hiển thị của mô hình 3D | Xuất bản vẽ ra sheet | Đo kích thước mô hình | 1
-CDE (Common Data Environment) trong BIM là gì? | Phần mềm phát hiện xung đột | Tiêu chuẩn đặt tên file | Môi trường dữ liệu chung để lưu trữ và chia sẻ thông tin dự án | Công cụ chuyển đổi định dạng IFC | 2
+Trong Revit, "Linked Model" cho phép làm gì? | Liên kết mô hình Revit khác vào dự án | Tạo bản sao lưu tự động | Xuất file DWG | Tạo family mới | 0
+Trong xây dựng, "RFI" là viết tắt của cụm từ gì? | Request For Information | Revit File Index | Report For Inspection | Required Final Invoice | 0
+Trong Revit, "Datum" elements bao gồm những thành phần nào? | Level, Grid, Reference Plane | Wall, Floor, Roof | Door, Window, Furniture | View, Sheet, Schedule | 0
+Trong Revit, "Room" element thuộc loại category nào? | Spatial element | Structural element | Annotation element | Datum element | 0
+Trong BIM, "LOI" là viết tắt của gì? | Level of Information | List of Issues | Link of Interface | Layout of Installation | 0
+Phần mềm Navisworks thường được sử dụng chủ yếu cho mục đích gì? | Phối hợp mô hình và phát hiện xung đột | Thiết kế kiến trúc chi tiết | Tính toán kết cấu | Lập dự toán chi phí | 0
+Trong Revit, "Callout" view được tạo ra để làm gì? | Phóng to một vùng của view gốc để thể hiện chi tiết hơn | Tạo bản vẽ in ra giấy | Liên kết với file bên ngoài | Xóa các element không cần thiết | 0
+Trong BIM, "COBie" là gì? | Định dạng trao đổi dữ liệu vận hành công trình | Phần mềm thiết kế 3D | Tiêu chuẩn an toàn lao động | Loại vật liệu xây dựng mới | 0
+Trong Revit, khi đặt cửa đi vào tường, cửa được gọi là gì? | Hosted element | System family | Datum element | Linked element | 0
+Trong xây dựng, "BOQ" là viết tắt của cụm từ gì? | Bill of Quantities | Building Operation Quality | Basic Outline Query | Branch Office Quota | 0
