@@ -1,0 +1,32 @@
+JOKE: Tường chạy lung tung như cua bò ngang vậy đó!
+JOKE: BIM là viết tắt của Bao Giờ Import Mới xong à?
+JOKE: Clash detection phát hiện 500 lỗi... trái tim mình cũng clash theo luôn.
+JOKE: Family load lâu quá, cua này đi dạo một vòng rồi về vẫn chưa xong.
+JOKE: Mình là cua cam, nhưng thấy model nặng quá là mình đỏ mặt liền.
+JOKE: Workset tên là Không Ai Động Vào nhưng ai cũng vào hết trơn.
+JOKE: Tại sao kiến trúc sư thích cua? Vì chúng tôi đi ngang nhưng vẫn tiến về phía trước!
+JOKE: Revit crash là cách máy tính nhắc bạn rằng cuộc sống cần những khoảng lặng bất ngờ.
+JOKE: Workset của tôi chỉ có một thứ: càng cua. Nhẹ lắm, không lag đâu!
+JOKE: Nghe nói có người đặt tên family là "Final_v2_REAL_thisone". Quen quá nhỉ?
+JOKE: Tôi là cua pixel nhưng vẫn sợ Warning trong Revit hơn sợ chim mòng biển.
+JOKE: BIM nghĩa là "Bao giờ Im được Model" phải không? Hỏi thật đấy.
+TIP: Bấm VV để mở View Properties nhanh hơn click chuột nhiều lần.
+TIP: Dùng Tab để chọn phần tử bị che, Ctrl+click để thêm vào selection.
+TIP: Phím tắt WT giúp xếp nhiều cửa sổ view gọn gàng hơn.
+TIP: Pin những element quan trọng để tránh di chuyển nhầm khi làm việc.
+TIP: Nhấn VV để mở Visibility Graphics nhanh hơn vào menu. Càng cua tôi bấm được luôn!
+TIP: Dùng Tab để chọn element bị che. Đừng click loạn như cua kẹp bong bóng nhé!
+TIP: Purge Unused thường xuyên để model nhẹ hơn. Cua thích model gọn gàng!
+TIP: Filter trong schedule giúp lọc dữ liệu chuẩn hơn. Thử đi, không khó đâu!
+CARE: Nhớ uống nước nhé, cua này cần nước mà bạn cũng vậy!
+CARE: Nhìn xa một chút đi, mắt cần nghỉ ngơi sau khi nhìn màn hình lâu.
+CARE: Nhớ uống nước nhé! Cua mà còn cần nước huống chi là người.
+CARE: Nhìn xa một chút cho mắt nghỉ ngơi. Model vẫn ở đó mà, đừng lo!
+SYNC: Sync with Central đi nào, model cần được lưu an toàn!
+SYNC: Đừng quên Synchronize nhé, công sức làm việc đừng để mất.
+SYNC: Sync with Central đi! Đừng để đồng nghiệp chờ thay đổi của bạn.
+SYNC: Ctrl+S là bạn thân nhất của chúng ta. Nhớ save thường xuyên nhé!
+DREAM: Zzz... Mình mơ thấy model không có warning nào, đẹp quá...
+DREAM: Zzz... Mình đang bơi trong biển shared parameter, mát lắm...
+DREAM: Zzz... Tôi mơ thấy mình là một Adaptive Component có thể biến hình tùy ý...
+DREAM: Zzz... Mơ thấy model không có Warning nào. Giấc mơ đẹp quá!
