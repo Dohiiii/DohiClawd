@@ -33,6 +33,7 @@
   .opt.correct{background:var(--oksoft);border-color:var(--ok)} .opt.correct .badge{background:var(--ok);color:#fff}
   .opt.wrong{background:var(--badsoft);border-color:var(--bad)} .opt.wrong .badge{background:var(--bad);color:#fff}
   .opt.dim{opacity:.55} .opt.lock{pointer-events:none}
+  .opt.wait{pointer-events:none;opacity:.5}   /* brief warm-up so answers can't be clicked instantly */
   footer{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-top:1px solid var(--glassln);padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
   .score{color:var(--muted);font-weight:600;font-size:15px}
   .btn{background:var(--accent);color:#fff;border:0;border-radius:18px;padding:9px 20px;font-size:15px;font-weight:600;cursor:pointer}
@@ -60,6 +61,7 @@
   const SRC = (P.get("src") || "").replace(/\/$/, "");
   const KEY = (P.get("key") || NAME).replace(/[.#$\[\]\/\s]/g, "_") || "player";
   const SEC = 7, COUNT = 10, PER = 10, OPEN_FROM = 13, OPEN_TO = 20;
+  const REVEAL_MS = 600, MIN_Q = 1.0;   // anti-cheat: options can't be clicked instantly; each answered Q costs at least MIN_Q seconds
 
   const main = document.getElementById("main"), progEl = document.getElementById("prog"),
         metaEl = document.getElementById("meta"), scoreEl = document.getElementById("score"),
@@ -119,7 +121,10 @@
       let h = '<div class="q">'+esc(q.q)+'</div>';
       q.o.forEach((o,i)=>{ h += '<div class="opt" data-i="'+i+'"><div class="badge">'+String.fromCharCode(65+i)+'</div><div>'+esc(o)+'</div></div>'; });
       main.innerHTML = h;
-      main.querySelectorAll(".opt").forEach(el=> el.onclick = ()=> lock(+el.dataset.i));
+      // warm-up: options are un-clickable for the first REVEAL_MS so a player can't click a
+      // memorised answer the instant the question appears (which used to score 0 seconds).
+      main.querySelectorAll(".opt").forEach(el=>{ el.classList.add("wait"); el.onclick = ()=> lock(+el.dataset.i); });
+      setTimeout(()=>{ main.querySelectorAll(".opt").forEach(el=>el.classList.remove("wait")); }, REVEAL_MS);
       showScore();
       deadline = Date.now() + SEC*1000;
       timer = setInterval(tick, 100); tick();
@@ -128,8 +133,9 @@
       if (answered) return; answered=true; clearInterval(timer);
       const q = qs[at], els = main.querySelectorAll(".opt");
       els.forEach(e=>e.classList.add("lock"));
-      const taken = choice<0 ? SEC : Math.min(SEC, SEC - (deadline-Date.now())/1000);
-      totalTime += Math.max(0, taken);
+      // each answered question costs at least MIN_Q seconds, so "0s" runs are impossible
+      const taken = choice<0 ? SEC : Math.max(MIN_Q, Math.min(SEC, SEC - (deadline-Date.now())/1000));
+      totalTime += taken;
       if (choice === q.a){ score += PER; els[choice].classList.add("correct"); }
       else { if (choice>=0) els[choice].classList.add("wrong"); els[q.a].classList.add("correct");
              els.forEach((e,i)=>{ if(i!==q.a && i!==choice) e.classList.add("dim"); }); }
