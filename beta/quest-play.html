@@ -72,6 +72,8 @@
 
   function pad(n){ return String(n).padStart(2,"0"); }
   function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function ymStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1); }
+  function ddStr(){ return pad(new Date().getDate()); }
   function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 
   // Deterministic pick-of-the-day (32-bit LCG shuffle) so everyone gets the same 10.
@@ -100,6 +102,18 @@
     const last = localStorage.getItem(DONE_KEY);
     if (last && last.split("|")[0] === todayStr()){
       msg('<p>'+T('Hôm nay bạn chơi rồi 🎉','You already played today 🎉')+'</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">'+T('Mai (13-20h) quay lại để leo bảng xếp hạng!','Come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>'); return;
+    }
+    // Server-side gate (anti save-scum): if a record already exists for today, the attempt was
+    // already spent - even if the player cleared local storage or quit a run after answering.
+    if (DB){
+      try {
+        const gr = await fetch(DB+"/scores/"+ymStr()+"/"+KEY+"/days/"+ddStr()+".json?t="+Date.now(), {cache:"no-store"});
+        const rec = await gr.json();
+        if (rec && typeof rec === "object"){
+          localStorage.setItem(DONE_KEY, todayStr()+"|"+(rec.s||0));
+          msg('<p>'+T('Hôm nay bạn chơi rồi 🎉','You already played today 🎉')+'</p><div class="big">'+(rec.s||0)+'/100</div><p class="sub">'+T('Mai (13-20h) quay lại để leo bảng xếp hạng!','Come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>'); return;
+        }
+      } catch(e){}
     }
     main.innerHTML = '<div class="center"><p>'+T('Đang tải câu hỏi...','Loading questions...')+'</p></div>';
     let txt="";
@@ -146,6 +160,10 @@
       if (choice === q.a){ score += PER; els[choice].classList.add("correct"); }
       else { if (choice>=0) els[choice].classList.add("wrong"); els[q.a].classList.add("correct");
              els.forEach((e,i)=>{ if(i!==q.a && i!==choice) e.classList.add("dim"); }); }
+      // Lock the attempt on the FIRST answer and save progress after EVERY question (server +
+      // local). Quitting after a wrong answer now keeps the partial result - no save-scumming.
+      localStorage.setItem(DONE_KEY, todayStr()+"|"+score);
+      submit(score, Math.round(totalTime));
       scoreEl.textContent = (choice<0 ? T("Hết giờ! ","Time's up! ") : "") + T("Điểm: ","Score: ") + score + "/100";
       setTimeout(()=>{ at++; render(); }, 1050);
     }
@@ -161,11 +179,9 @@
 
   async function submit(score, secs){
     if (!DB) return;
-    const m = (()=>{ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1); })();
-    const dd = pad(new Date().getDate());
     try {
-      await fetch(DB+"/scores/"+m+"/"+KEY+"/name.json", {method:"PUT", body: JSON.stringify(NAME)});
-      await fetch(DB+"/scores/"+m+"/"+KEY+"/days/"+dd+".json", {method:"PUT", body: JSON.stringify({s:score,t:secs})});
+      await fetch(DB+"/scores/"+ymStr()+"/"+KEY+"/name.json", {method:"PUT", body: JSON.stringify(NAME)});
+      await fetch(DB+"/scores/"+ymStr()+"/"+KEY+"/days/"+ddStr()+".json", {method:"PUT", body: JSON.stringify({s:score,t:secs})});
     } catch(e){}
   }
 
