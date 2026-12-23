@@ -1,76 +1,10 @@
-Công trình nào được coi là biểu tượng của kiến trúc Gothic với hệ thống cuốn nhọn và cửa sổ hoa hồng?|Nhà thờ Đức Bà Paris|Đền Parthenon|Tháp nghiêng Pisa|Cung điện Versailles|0
-Kiến trúc sư nào là tác giả của nguyên lý "5 điểm của kiến trúc hiện đại"?|Frank Lloyd Wright|Le Corbusier|Mies van der Rohe|Zaha Hadid|1
-Trong Revit, LOD 300 thể hiện mức độ chi tiết nào của mô hình?|Khái niệm sơ bộ|Thiết kế tổng thể|Thiết kế chi tiết thi công|Mô hình hoàn công|2
-Cường độ chịu nén tiêu chuẩn của bê tông mác M250 theo TCVN là bao nhiêu?|15 MPa|20 MPa|25 MPa|30 MPa|2
-Hệ số truyền nhiệt U của tường có giá trị càng thấp thì khả năng cách nhiệt như thế nào?|Càng kém|Càng tốt|Không thay đổi|Phụ thuộc độ ẩm|1
-Liên kết bu lông cường độ cao thường được sử dụng trong loại kết cấu thép nào?|Nhà xưởng nhẹ|Cầu thép và nhà cao tầng|Hàng rào thép|Mái tôn|1
-Theo phong thủy, cửa chính của nhà ở nên tránh đối diện trực tiếp với vật gì?|Cây xanh|Cột điện hoặc góc nhọn|Hồ nước|Vườn hoa|1
-Móng cọc khoan nhồi thường được áp dụng khi nền đất có đặc điểm gì?|Đất cứng gần mặt|Đất yếu, lớp chịu lực sâu|Đất đá gốc|Đất cát khô|1
-Thời gian bảo dưỡng bê tông tối thiểu theo tiêu chuẩn Việt Nam là bao nhiêu ngày?|3 ngày|7 ngày|14 ngày|28 ngày|1
-Kiến trúc sư Ngô Viết Thụ là tác giả của công trình nổi tiếng nào?|Chợ Bến Thành|Dinh Độc Lập|Nhà hát Lớn Hà Nội|Cầu Long Biên|1
-Trong Revit, System Family là loại family được tạo ở đâu?|Trong Family Editor|Có sẵn trong dự án, không tạo file riêng|Tải từ thư viện online|Nhập từ AutoCAD|1
-Viên gạch đất sét nung tiêu chuẩn Việt Nam có kích thước phổ biến là bao nhiêu?|200×100×50 mm|220×105×60 mm|250×120×65 mm|300×150×80 mm|1
-Tòa nhà Burj Khalifa ở Dubai sử dụng hệ kết cấu chính nào?|Khung thép thuần túy|Lõi bê tông cốt thép với cánh chống|Tường chịu lực gạch|Kết cấu dây văng|1
-Theo QCVN 06:2021/BXD, chiều cao thông thủy tối thiểu của phòng ở là bao nhiêu?|2.4 m|2.7 m|3.0 m|3.3 m|1
-Vật liệu nào có hệ số dẫn nhiệt thấp nhất trong các loại sau?|Bê tông|Gạch đặc|Kính|Bông khoáng cách nhiệt|3
-Đền Parthenon ở Athens được xây dựng theo phong cách kiến trúc nào?|Doric|Ionic|Corinth|La Mã|0
-Kiến trúc sư nào được coi là cha đẻ của chủ nghĩa hiện đại với 5 điểm kiến trúc mới?|Frank Lloyd Wright|Le Corbusier|Ludwig Mies van der Rohe|Walter Gropius|1
-Mác bê tông M300 có cường độ chịu nén tiêu chuẩn là bao nhiêu kG/cm²?|200|250|300|350|2
-Trong BIM, LOD 300 thể hiện mức độ chi tiết nào của mô hình?|Khái niệm|Thiết kế sơ bộ|Thiết kế triển khai|Thi công lắp đặt|2
-Hệ số dẫn nhiệt của vật liệu càng thấp thì khả năng cách nhiệt như thế nào?|Càng kém|Càng tốt|Không ảnh hưởng|Phụ thuộc độ dày|1
-Theo phong thủy cơ bản, hướng nhà nào được xác định dựa trên yếu tố gì?|Hướng mặt tiền|Hướng cửa chính|Hướng bếp|Hướng phòng ngủ|1
-Dầm consol là loại dầm có đặc điểm gì?|Hai đầu ngàm|Một đầu ngàm, một đầu tự do|Hai đầu kê tự do|Liên tục nhiều nhịp|1
-Thép CB400-V theo TCVN có giới hạn chảy tối thiểu là bao nhiêu MPa?|300|350|400|500|2
-Theo QCVN 06:2022/BXD, tường ngăn cháy loại 1 phải có giới hạn chịu lửa tối thiểu bao lâu?|60 phút|90 phút|120 phút|150 phút|3
-Móng bè thường được sử dụng trong trường hợp nào?|Đất nền tốt, tải nhẹ|Đất nền yếu, tải phân bố đều|Nhà cao tầng trên đất tốt|Công trình tạm thời|1
-Cốp pha trượt thường được áp dụng cho loại công trình nào?|Nhà phố thấp tầng|Lõi thang máy, ống khói|Móng băng|Sàn phẳng|1
-Đặc trưng nổi bật nhất của kiến trúc Gothic là gì?|Mái vòm tròn|Cửa sổ kính màu và vòm nhọn|Cột Doric đồ sộ|Mái bằng phẳng|1
-Trong Revit, System Family là loại family nào?|Cửa đi, cửa sổ|Tường, sàn, mái|Đồ nội thất|Thiết bị điện|1
-Theo TCVN, chiều cao thông thủy tối thiểu của phòng ở nhà chung cư là bao nhiêu?|2,4 m|2,7 m|3,0 m|3,3 m|1
-Ai là kiến trúc sư thiết kế Nhà hát Opera Sydney?|Frank Lloyd Wright|Jørn Utzon|Zaha Hadid|Norman Foster|1
-Cường độ chịu nén tiêu chuẩn của bê tông mác M300 là bao nhiêu?|200 kG/cm²|250 kG/cm²|300 kG/cm²|350 kG/cm²|2
-Vật liệu nào có hệ số dẫn nhiệt thấp nhất?|Bê tông|Gạch đặc|Kính|Bông khoáng|3
-Móng bè thường được sử dụng khi nào?|Đất nền có sức chịu tải cao|Đất nền yếu, tải trọng phân bố đều|Công trình nhỏ 1 tầng|Nền đá cứng|1
-Đặc trưng của kiến trúc Gothic là gì?|Mái vòm tròn|Cửa sổ hoa hồng và vòm nhọn|Cột Doric đồ sộ|Mái bằng phẳng|1
-Thép CB400-V trong xây dựng có giới hạn chảy tối thiểu là bao nhiêu?|300 MPa|400 MPa|500 MPa|600 MPa|1
-Theo QCVN 06:2022/BXD, bậc chịu lửa của nhà cao tầng trên 75m phải đạt tối thiểu?|Bậc II|Bậc I|Bậc III|Bậc IV|1
-Trong phong thủy, hướng nhà tốt cho người mệnh Mộc là?|Tây|Đông|Tây Bắc|Tây Nam|1
-Tòa nhà Burj Khalifa sử dụng hệ kết cấu chính nào?|Khung thép|Lõi bê tông cốt thép kết hợp khung ngoài|Tường chịu lực|Khung gỗ dán|1
-Độ sụt của bê tông bơm thường nằm trong khoảng nào?|2-4 cm|6-8 cm|12-18 cm|22-25 cm|2
-Trong Revit, System Family là gì?|Họ được tải từ file bên ngoài|Họ được tích hợp sẵn trong dự án|Họ do người dùng tự tạo|Họ từ thư viện online|1
-Lớp bảo vệ cốt thép cho dầm trong nhà thông thường là bao nhiêu?|10 mm|15 mm|25 mm|40 mm|2
-Tỷ lệ vàng trong kiến trúc có giá trị xấp xỉ bằng?|1.414|1.618|1.732|2.000|1
-Công trình Parthenon ở Hy Lạp được xây dựng theo thức cột nào?|Doric|Ionic|Corinthian|Tuscan|0
-Mác bê tông M300 có cường độ chịu nén tiêu chuẩn là bao nhiêu?|200 kG/cm²|250 kG/cm²|300 kG/cm²|350 kG/cm²|2
-Trong Revit, Family là gì?|Một dự án|Một thành phần có thể tái sử dụng|Một bản vẽ|Một lớp vật liệu|1
-QCVN 06:2022/BXD quy định về lĩnh vực nào?|Quy hoạch đô thị|An toàn cháy cho nhà và công trình|Kết cấu bê tông cốt thép|Cấp thoát nước|1
-Dầm chịu lực chủ yếu loại nội lực nào?|Lực dọc trục|Mô men uốn và lực cắt|Lực xoắn|Lực nén đều|1
-Hệ số truyền nhiệt U của tường có đơn vị là gì?|W/m.K|W/m².K|J/kg.K|kJ/m².h|1
-Theo phong thủy, hướng nhà tốt được xác định dựa trên yếu tố nào?|Màu sơn tường|Mệnh của gia chủ|Số tầng nhà|Loại mái|1
-Thép cốt bê tông CB400-V có giới hạn chảy tối thiểu là bao nhiêu?|300 MPa|400 MPa|500 MPa|600 MPa|1
-Nhà hát Opera Sydney do kiến trúc sư nào thiết kế?|Jørn Utzon|Frank Gehry|Zaha Hadid|Norman Foster|0
-Phong cách kiến trúc Gothic đặc trưng bởi yếu tố nào?|Mái vòm tròn|Cửa sổ hoa hồng và vòm nhọn|Cột Doric|Mái phẳng|1
-LOD 300 trong BIM thể hiện mức độ chi tiết nào?|Khái niệm sơ bộ|Thiết kế tổng thể|Thiết kế chi tiết với kích thước chính xác|Thi công hoàn chỉnh|2
-Độ sụt bê tông dùng cho cọc khoan nhồi thường là bao nhiêu?|2-4 cm|6-8 cm|14-18 cm|22-25 cm|2
-Tỷ lệ vàng trong kiến trúc có giá trị xấp xỉ bao nhiêu?|1.414|1.618|2.236|3.142|1
-Công trình Nhà hát Opera Sydney do kiến trúc sư nào thiết kế?|Jørn Utzon|Frank Gehry|Zaha Hadid|Norman Foster|0
-Trong kết cấu bê tông cốt thép, thép chịu lực chủ yếu loại nào?|Lực nén|Lực kéo|Lực xoắn|Lực cắt|1
-Phong cách kiến trúc Gothic có đặc trưng nổi bật nào sau đây?|Mái vòm tròn|Cửa sổ hoa hồng và vòm nhọn|Cột Doric đơn giản|Mái bằng phẳng|1
-Trong Revit, LOD 300 thể hiện mức độ chi tiết nào?|Khái niệm sơ bộ|Thiết kế tổng thể|Thiết kế chi tiết với kích thước chính xác|Mô hình thi công hoàn chỉnh|2
-Kiến trúc sư nào đề xuất "5 điểm của kiến trúc hiện đại"?|Mies van der Rohe|Le Corbusier|Frank Lloyd Wright|Walter Gropius|1
-Theo phong thủy cơ bản, hướng nhà tốt nhất tính theo yếu tố nào?|Hướng mặt tiền đường lớn|Tuổi gia chủ và mệnh|Hướng có nhiều ánh sáng|Hướng ngược gió chính|1
-Tháp Eiffel ở Paris được xây dựng chủ yếu bằng vật liệu gì?|Thép không gỉ|Sắt rèn|Nhôm|Bê tông cốt thép|1
-Trong Revit, Shared Parameter dùng để làm gì?|Chỉ hiển thị trong 3D|Chia sẻ thông số giữa nhiều dự án và bảng thống kê|Tính toán kết cấu tự động|Xuất file IFC|1
-Theo QCVN 06:2022/BXD, bậc chịu lửa của nhà cao tầng trên 25 tầng tối thiểu là bao nhiêu?|Bậc II|Bậc I|Bậc III|Không quy định|1
-Tỷ lệ nước/xi măng (W/C) trong bê tông ảnh hưởng chủ yếu đến yếu tố nào?|Màu sắc bê tông|Cường độ và độ bền|Thời gian trộn|Khối lượng riêng|1
-Kim tự tháp Giza được xây dựng vào thời kỳ nào?|Thời kỳ đồ đồng|Ai Cập cổ đại, khoảng 2500 TCN|Thời Trung cổ|Thời La Mã|1
-Trong vật lý kiến trúc, chỉ số STC đo lường đặc tính gì của vật liệu?|Khả năng cách nhiệt|Khả năng cách âm|Độ phản xạ ánh sáng|Độ thấm nước|1
-Kiến trúc sư nào thiết kế Nhà hát Opera Sydney?|Frank Lloyd Wright|Jørn Utzon|Zaha Hadid|I.M. Pei|1
-Hệ số dẫn nhiệt của vật liệu càng thấp thì khả năng cách nhiệt càng như thế nào?|Kém hơn|Tốt hơn|Không thay đổi|Phụ thuộc độ ẩm|1
-Đặc điểm nổi bật của kiến trúc Gothic là gì?|Mái vòm tròn|Cửa sổ kính màu và vòm nhọn|Cột Doric đơn giản|Mặt tiền đối xứng nghiêm ngặt|1
-Liên kết bu lông cường độ cao trong kết cấu thép truyền lực chủ yếu qua cơ chế nào?|Chịu cắt thân bu lông|Ma sát giữa các bề mặt|Chịu kéo thân bu lông|Dính bám ren|1
-Trong phong thủy, hướng nhà được xác định dựa vào yếu tố nào?|Hướng mặt tiền nhìn ra|Hướng cửa chính|Hướng bếp|Hướng phòng ngủ chính|1
-Thời gian bảo dưỡng bê tông tối thiểu trong điều kiện thường là bao lâu?|3 ngày|7 ngày|14 ngày|28 ngày|1
-Trường phái Bauhaus được thành lập tại quốc gia nào?|Pháp|Đức|Áo|Hà Lan|1
-Cốt thép chịu lực chính trong dầm bê tông cốt thép đặt ở vị trí nào?|Vùng chịu nén|Vùng chịu kéo|Giữa tiết diện|Hai bên tiết diện|1
-Chiều cao thông thủy tối thiểu của phòng ở theo QCVN 04:2021/BXD là bao nhiêu?|2.4 m|2.7 m|3.0 m|3.3 m|1
+Phím tắt "WA" trong Revit dùng để làm gì?|Mở Visibility/Graphics|Vẽ tường (Wall)|Tạo phòng|Căn chỉnh đối tượng|1
+Trong IFC, lớp (class) nào đại diện cho dầm?|IfcWall|IfcColumn|IfcBeam|IfcSlab|2
+Phần tử nào sau đây là "Datum" trong Revit?|Floor|Wall|Door|Grid|3
+"Shared Coordinates" trong Revit dùng để làm gì?|In ấn bản vẽ|Đồng bộ vị trí giữa các model link|Đổi màu đối tượng|Tạo schedule|1
+Loại tham số nào dùng chung cho tag và schedule qua nhiều dự án?|Family Parameter|Project Parameter|Shared Parameter|Global Parameter|2
+"Copy/Monitor" trong Revit thường dùng để?|Theo dõi grid/level từ model link|Đổi phase|Nhân bản sheet|Khóa view|0
+"Scope Box" trong Revit khống chế phạm vi của?|Màu sắc|Vật liệu|Phase|Grid và Level qua nhiều view|3
+"Phase Filter" của một view ảnh hưởng đến điều gì?|Đơn vị dự án|Hiển thị đối tượng theo giai đoạn|Tỉ lệ view|Phông chữ|1
+Trong MEP, "System" của Revit dùng để?|Tạo sheet|Đổi tỉ lệ|Nhóm các phần tử theo hệ kỹ thuật|Khóa view|2
+"Worksharing" trong Revit cho phép điều gì?|Nhiều người cùng làm trên một model|Xuất PDF nhanh|Tạo ảnh render|Đổi template|0
