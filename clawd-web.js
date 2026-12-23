@@ -90,35 +90,42 @@
     bubbleUntil = performance.now() + 3800;
     state = "wave"; stateT = 0; wave = 0; hop = 1;
   }
-  // Left-click = talk.  Left-press + move = drag the crab around; on drop it falls back to the
-  // bottom and keeps walking. (Left button only; other buttons ignored.)
+  // Left-click = talk.  Left-press + move = drag the crab anywhere; on drop it parachutes back
+  // down. Move/up are on WINDOW (not the hit-box) so dragging never drops when the cursor leaves
+  // the crab, and it works even where setPointerCapture isn't available. Left button only.
   var dragging = false, offX = 0, offY = 0, downX = 0, downY = 0, moved = false;
   hit.style.touchAction = "none";
-  hit.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0) return;                    // left only
+  function startDrag(e) {
+    if (e.button !== undefined && e.button !== 0) return;   // left only
     dragging = true; moved = false;
     offX = e.clientX - x; offY = e.clientY - y;
     downX = e.clientX; downY = e.clientY;
     hit.style.cursor = "grabbing";
-    try { hit.setPointerCapture(e.pointerId); } catch (_) {}
     e.preventDefault();
-  });
-  hit.addEventListener("pointermove", function (e) {
+  }
+  function moveDrag(e) {
     if (!dragging) return;
     x = e.clientX - offX; y = e.clientY - offY;
     x = Math.max(0, Math.min(innerWidth - pxW, x));
     y = Math.max(0, Math.min(innerHeight - pxH, y));
-    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 5) { moved = true; state = "drag"; bubbleUntil = 0; bub.style.opacity = "0"; }
-  });
-  function endDrag(e) {
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 4) { moved = true; state = "drag"; bubbleUntil = 0; bub.style.opacity = "0"; }
+    e.preventDefault();
+  }
+  function endDrag() {
     if (!dragging) return;
     dragging = false; hit.style.cursor = "pointer";
-    try { hit.releasePointerCapture(e.pointerId); } catch (_) {}
-    if (!moved) say();                             // it was a click, not a drag
-    else { state = "fall"; }                        // let go -> fall back to the floor
+    if (moved) state = "fall"; else say();          // moved -> parachute down; tap -> talk
   }
-  hit.addEventListener("pointerup", endDrag);
-  hit.addEventListener("pointercancel", endDrag);
+  if ("PointerEvent" in window) {
+    hit.addEventListener("pointerdown", startDrag);
+    window.addEventListener("pointermove", moveDrag, { passive: false });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+  } else {   // fallback for old engines
+    hit.addEventListener("mousedown", startDrag);
+    window.addEventListener("mousemove", moveDrag);
+    window.addEventListener("mouseup", endDrag);
+  }
 
   function placeBubble() {
     var bx = x + pxW / 2 - bub.offsetWidth / 2;
