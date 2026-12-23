@@ -85,12 +85,19 @@
 
   function msg(html){ main.innerHTML = '<div class="center">'+html+'</div>'; progEl.style.width="0%"; metaEl.textContent=""; scoreEl.textContent=""; }
 
+  let DONE_KEY = "clawdquest_done";   // keyed by the server "round" so an admin reset reopens play
+
   async function start(){
     const now = new Date();
     if (now.getHours() < OPEN_FROM || now.getHours() >= OPEN_TO){
       msg('<div class="big">13h - 20h</div><p>'+T('Clawd Quest mở lúc 1 giờ chiều đến 8 giờ tối.','Clawd Quest is open 1:00-8:00 PM.')+'</p><p class="sub">'+T('Quay lại giờ đó nhé!','Come back then!')+'</p>'); return;
     }
-    const last = localStorage.getItem("clawdquest_done");
+    // "Round" token: bumping quest-round.txt on the server reopens play for everyone (reset).
+    let round = "1";
+    try { const rr = await fetch(SRC + "/quest-round.txt?t=" + Date.now(), {cache:"no-store"}); if (rr.ok){ const rt=(await rr.text()).trim(); if(rt) round = rt.split("\n")[0].trim(); } } catch(e){}
+    DONE_KEY = "clawdquest_done_" + round;
+
+    const last = localStorage.getItem(DONE_KEY);
     if (last && last.split("|")[0] === todayStr()){
       msg('<p>'+T('Hôm nay bạn chơi rồi 🎉','You already played today 🎉')+'</p><div class="big">'+(last.split("|")[1]||0)+'/100</div><p class="sub">'+T('Mai (13-20h) quay lại để leo bảng xếp hạng!','Come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>'); return;
     }
@@ -146,7 +153,7 @@
       progEl.style.width="100%"; metaEl.textContent=T("Xong","Done"); titleEl.textContent=T("Hoàn thành!","Finished!");
       const secs = Math.round(totalTime);
       msg('<p>'+T('Bạn được','You scored')+'</p><div class="big">'+score+'/100</div><p class="sub">'+T('Thời gian: '+secs+'s · mai (13-20h) quay lại để leo bảng xếp hạng nhé!','Time: '+secs+'s · come back tomorrow (1-8 PM) to climb the leaderboard!')+'</p>');
-      localStorage.setItem("clawdquest_done", todayStr()+"|"+score);
+      localStorage.setItem(DONE_KEY, todayStr()+"|"+score);
       submit(score, secs);
     }
     render();
