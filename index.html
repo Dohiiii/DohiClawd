@@ -140,5 +140,7 @@
 function cp(b){var t=b.parentNode.textContent.replace(/^Copy/,'').trim();
   navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='✓ Copied';setTimeout(function(){b.textContent=o},1500)});}
 </script>
+<!-- Web Clawd: con cua chay nen, keo tha + click trai de noi chuyen -->
+<script src="clawd-web.js" defer></script>
 </body>
 </html>
