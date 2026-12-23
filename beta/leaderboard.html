@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd Quest — Bảng xếp hạng</title>
+<style>
+  :root{ --orange:#D97757; --orange-d:#c3603f; --ink:#2b2320; --paper:#faf6f2; --card:#fff; --muted:#7a6f68; --line:#ecdfd6; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 60px}
+  header{text-align:center;padding:30px 0 10px}
+  header svg{width:70px;height:70px;image-rendering:pixelated;filter:drop-shadow(0 5px 12px rgba(217,119,87,.35))}
+  h1{font-size:30px;margin:12px 0 2px}
+  .sub{color:var(--muted);margin:0 0 4px;font-size:16px}
+  .reward{display:inline-block;background:#fff6ef;border:1px solid #f1d4bf;border-radius:12px;padding:8px 16px;margin:12px 0;font-size:14px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+  th,td{padding:12px 14px;text-align:left}
+  th{background:var(--orange);color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  td{border-top:1px solid var(--line)}
+  tr:nth-child(even) td{background:#fcf8f4}
+  .rank{width:56px;font-weight:700;text-align:center;font-size:17px}
+  .pts{text-align:right;font-weight:700;color:var(--orange-d);font-variant-numeric:tabular-nums}
+  .date{color:var(--muted);font-size:13px;white-space:nowrap}
+  .tm{text-align:right;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .me td{box-shadow:inset 3px 0 0 var(--orange)}
+  .top1 .rank{color:#d4a300}.top2 .rank{color:#9aa0a6}.top3 .rank{color:#b5733a}
+  .empty{text-align:center;color:var(--muted);padding:30px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+  a{color:var(--orange-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><g fill="#D97757">
+      <rect x="4" y="4" width="8" height="5"/><rect x="5" y="3" width="6" height="1"/><rect x="3" y="5" width="1" height="3"/><rect x="12" y="5" width="1" height="3"/>
+      <rect x="1" y="3" width="2" height="2"/><rect x="13" y="3" width="2" height="2"/><rect x="0" y="2" width="2" height="2"/><rect x="14" y="2" width="2" height="2"/>
+      <rect x="3" y="9" width="2" height="2"/><rect x="11" y="9" width="2" height="2"/><rect x="2" y="10" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/>
+      <rect x="6" y="9" width="1" height="3"/><rect x="9" y="9" width="1" height="3"/></g>
+      <g fill="#2b2320"><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/></g></svg>
+    <h1>Clawd Quest</h1>
+    <p class="sub" id="sub">Bảng xếp hạng tháng</p>
+    <div class="reward">🏆 Cuối tháng: ai cao điểm nhất nhận phần thưởng!</div>
+  </header>
+  <div id="board"><p class="empty">Đang tải...</p></div>
+  <p class="foot">Mỗi ngày 13h–16h mở 10 câu đố kiến trúc (7 giây/câu) · chơi trong Clawd (chuột phải → Clawd Quest) · hoà điểm thì ai trả lời nhanh hơn xếp trên · tự cập nhật mỗi 20 giây</p>
+</div>
+<script>
+  const DB = "https://clawd-quest-default-rtdb.asia-southeast1.firebasedatabase.app";
+  function monthKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+  const VN = {"01":"Tháng 1","02":"Tháng 2","03":"Tháng 3","04":"Tháng 4","05":"Tháng 5","06":"Tháng 6","07":"Tháng 7","08":"Tháng 8","09":"Tháng 9","10":"Tháng 10","11":"Tháng 11","12":"Tháng 12"};
+  function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function fmtTime(s){ s = Math.round(s); return s < 60 ? s + "s" : Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+  async function load(){
+    const m = monthKey();
+    const yyyy = m.slice(0,4), mm = m.slice(5);
+    document.getElementById('sub').textContent = "Bảng xếp hạng " + (VN[mm]||"") + "/" + yyyy;
+    let data = {};
+    try { const r = await fetch(DB + "/scores/" + m + ".json", {cache:"no-store"}); data = (await r.json()) || {}; } catch(e){}
+    const rows = Object.values(data).map(p => {
+      const days = (p && p.days) ? p.days : {};
+      let total = 0, time = 0, n = 0, lastDay = "00";
+      for (const dd in days){
+        const v = days[dd];
+        const s = (v && typeof v === "object") ? (+v.s || 0) : (+v || 0);
+        const t = (v && typeof v === "object") ? (+v.t || 0) : 0;
+        total += s; time += t; n++;
+        if (dd > lastDay) lastDay = dd;
+      }
+      return { name: (p && p.name) || "?", total, time, n, date: lastDay + "/" + mm + "/" + yyyy };
+    }).filter(r => r.n > 0).sort((a,b) => b.total - a.total || a.time - b.time);
+    render(rows);
+  }
+  function render(rows){
+    const board = document.getElementById('board');
+    if (!rows.length){ board.innerHTML = '<p class="empty">Chưa có ai chơi tháng này. Hãy là người đầu tiên!</p>'; return; }
+    let h = '<table><thead><tr><th class="rank">#</th><th>Người chơi</th><th class="date">Ngày gần nhất</th><th class="tm">Thời gian</th><th class="pts">Điểm</th></tr></thead><tbody>';
+    rows.forEach((r,i) => {
+      const cls = i===0?'top1':i===1?'top2':i===2?'top3':'';
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+      h += '<tr class="'+cls+'"><td class="rank">'+medal+'</td><td>'+esc(r.name)+'</td><td class="date">'+r.date+'</td><td class="tm">'+fmtTime(r.time)+'</td><td class="pts">'+r.total+'</td></tr>';
+    });
+    h += '</tbody></table>';
+    board.innerHTML = h;
+  }
+  load(); setInterval(load, 20000);
+</script>
+</body>
+</html>
