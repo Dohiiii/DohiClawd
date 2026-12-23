@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd Brush</title>
+<style>
+  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
+         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --field:#f7f8fa; --codebg:#eef0f3;
+         --ok:#27ae7d; --oksoft:#e9f8f1; --bad:#e65353; --badsoft:#fcecec; }
+  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
+         --bg:#201e1c; --card:#282523; --line:#463e39; --field:#322e2b; --codebg:#3a3430;
+         --ok:#3ddba0; --oksoft:#23382f; --bad:#ff7a7a; --badsoft:#3a2626; }
+  *{box-sizing:border-box}
+  html{color-scheme:light} body.dark{color-scheme:dark}
+  html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:flex;flex-direction:column;height:100vh}
+  header{background:var(--accent);color:#fff;padding:0 16px;height:52px;display:flex;align-items:center;gap:10px;flex:none}
+  header h1{font-size:15.5px;margin:0;font-weight:600;flex:1}
+  header .sub{font-size:12px;opacity:.9}
+  main{flex:1;overflow-y:auto;padding:14px 16px}
+  .shot{width:100%;max-height:260px;object-fit:contain;background:var(--field);border:1px solid var(--line);border-radius:12px;display:block}
+  .banner{margin-top:10px;background:#fff6e9;color:#b5730f;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
+  body.dark .banner{background:#3a2e1c;color:#f0b062}
+  .banner.err{background:var(--badsoft);color:var(--bad)}
+  .result{margin-top:14px;font-size:15px;line-height:1.55}
+  .result p{margin:.5em 0}.result ul,.result ol{margin:.5em 0;padding-left:1.3em}.result li{margin:.25em 0}
+  .result strong{font-weight:700}
+  .result code{background:var(--codebg);border-radius:5px;padding:1px 5px;font-family:Consolas,monospace;font-size:.9em}
+  .result table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:14px}
+  .result th,.result td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  .result th{background:var(--soft)}
+  .verdict{display:inline-block;padding:3px 13px;border-radius:999px;font-weight:700;font-size:14px}
+  .verdict.pass{background:var(--oksoft);color:var(--ok)} .verdict.fail{background:var(--badsoft);color:var(--bad)}
+  .verdict.na{background:#fff6e9;color:#b5730f}
+  .srcbadge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .srcbadge.mem{background:var(--oksoft);color:var(--ok)}
+  .srcbadge.official{background:var(--oksoft);color:var(--ok)}
+  .srcbadge.candidate{background:#fff6e9;color:#b5730f}
+  body.dark .srcbadge.candidate{background:#3a2e1c;color:#f0b062}
+  .srcbadge.doc{background:var(--soft);color:var(--accent-d)}
+  .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}
+  .typing{display:inline-flex;gap:5px;padding:6px 0}
+  .typing span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  footer{flex:none;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+  .chip{background:var(--soft);color:var(--accent-d);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .chip:hover{background:var(--accent);color:#fff}
+  .ask{display:flex;gap:9px;align-items:flex-end}
+  textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;max-height:100px;background:var(--field);color:var(--ink);outline:none}
+  textarea:focus{border-color:var(--accent)}
+  .go{flex:none;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:0 20px;height:44px;font-size:15px;font-weight:600;cursor:pointer}
+  .go:hover{background:var(--accent-d)} .go:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1 id="title">Clawd Brush</h1><span class="sub" id="sub"></span></header>
+  <main id="main">
+    <img class="shot" id="shot" alt="capture">
+    <div id="banner"></div>
+    <div class="result" id="result"><div class="hint" id="hint"></div></div>
+  </main>
+  <footer>
+    <div class="chips" id="chips"></div>
+    <div class="ask">
+      <textarea id="input" rows="1"></textarea>
+      <button class="go" id="go"></button>
+    </div>
+  </footer>
+</div>
+<script>
+  const host = window.chrome && window.chrome.webview;
+  const shot=document.getElementById("shot"), banner=document.getElementById("banner"),
+        result=document.getElementById("result"), hint=document.getElementById("hint"),
+        input=document.getElementById("input"), go=document.getElementById("go"),
+        chipsEl=document.getElementById("chips"), title=document.getElementById("title"),
+        sub=document.getElementById("sub");
+  let en=false, busy=false, haveClaude=true;
+  function post(o){ try{ host.postMessage(o); }catch(e){} }
+  if (host) host.addEventListener("message", e => handle(e.data));
+
+  function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function md(src){
+    src=String(src).replace(/\r/g,""); const blocks=src.split(/\n{2,}/).map(b=>b.trim()).filter(Boolean);
+    const inline=t=>esc(t).replace(/`([^`]+)`/g,(m,c)=>"\u0001"+c+"\u0002").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\u0001([\s\S]*?)\u0002/g,"<code>$1</code>");
+    let html="";
+    for(let b of blocks){
+      if(/^\|.*\|/.test(b) && b.indexOf("\n")>0){
+        const rows=b.split("\n").filter(r=>r.includes("|")); const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+        let t="<table>"; rows.forEach((r,i)=>{ if(/^\s*\|?[\s:|-]+\|?\s*$/.test(r)) return; const tag=i===0?"th":"td"; t+="<tr>"+cells(r).map(c=>"<"+tag+">"+inline(c)+"</"+tag+">").join("")+"</tr>"; });
+        html+=t+"</table>"; continue;
+      }
+      const lines=b.split("\n");
+      if(lines.every(l=>/^\s*[-*]\s+/.test(l))){ html+="<ul>"+lines.map(l=>"<li>"+inline(l.replace(/^\s*[-*]\s+/,""))+"</li>").join("")+"</ul>"; continue; }
+      const h=b.match(/^(#{1,4})\s+(.*)$/); if(h){ html+="<p><strong>"+inline(h[2])+"</strong></p>"; continue; }
+      html+="<p>"+inline(b).replace(/\n/g,"<br>")+"</p>";
+    }
+    return html;
+  }
+  function showResult(markdown, source){
+    let badge="";
+    if(source==="mem") badge='<div class="srcbadge mem">\u26A1 '+(en?"from memory (fast)":"từ bộ nhớ (nhanh)")+'</div>';
+    else if(source==="official") badge='<div class="srcbadge official">\u26A1 '+(en?"team standard (approved)":"chuẩn nhóm (đã duyệt)")+'</div>';
+    else if(source==="candidate") badge='<div class="srcbadge candidate">\uD83D\uDFE1 '+(en?"community rule (unverified)":"luật cộng đồng (chưa duyệt)")+'</div>';
+    else if(source==="doc") badge='<div class="srcbadge doc">\uD83D\uDCD6 '+(en?"looked up docs · remembered":"tra tài liệu · đã ghi nhớ")+'</div>';
+    let html=md(markdown)
+      .replace(/\b(PASS|ĐẠT)\b/g,'<span class="verdict pass">$1</span>')
+      .replace(/\b(FAIL|KHÔNG ĐẠT)\b/g,'<span class="verdict fail">$1</span>')
+      .replace(/(KHÔNG ĐỦ THÔNG TIN|NOT ENOUGH INFO)/g,'<span class="verdict na">$1</span>');
+    result.innerHTML=badge+html;
+  }
+
+  function handle(m){
+    if(m.type==="init"){
+      en=m.en; haveClaude=m.claude; document.body.classList.toggle("dark", !!m.dark);
+      document.documentElement.lang=en?"en":"vi";
+      title.textContent = en?"Clawd Brush - drawing check":"Clawd Brush - kiểm tra bản vẽ";
+      sub.textContent = en?"Your marked image":"Ảnh bạn đã đánh dấu";
+      go.textContent = en?"Check":"Kiểm tra";
+      input.placeholder = en?"What to check? e.g. railing height vs BCA code":"Cần kiểm gì? vd: chiều cao railing theo BCA code";
+      if(m.img) shot.src=m.img; else shot.style.display="none";
+      const presets = en
+        ? ["Check headroom here","Check clearance","Railing height vs code","Check drawing naming","Fire rating / egress width"]
+        : ["Check headroom chỗ này","Check clearance","Chiều cao railing theo code","Kiểm tra naming bản vẽ","Fire rating / rộng thoát hiểm"];
+      chipsEl.innerHTML=""; presets.forEach(p=>{ const c=document.createElement("button"); c.className="chip"; c.textContent=p; c.onclick=()=>{ input.value=p; ask(); }; chipsEl.appendChild(c); });
+      if(!m.claude){ banner.className="banner err"; banner.textContent = en?"Needs Claude (Pro/Code) signed in.":"Cần đăng nhập Claude (Pro/Code) để kiểm tra."; }
+      else if(!m.standards){ banner.className="banner"; banner.textContent = en?"No standard files yet - add them in Clawd Settings.":"Chưa có file tiêu chuẩn - thêm trong Cài đặt Clawd."; }
+      hint.textContent = en?"Type a request or tap a chip to check.":"Nhập yêu cầu hoặc bấm 1 nút để kiểm tra.";
+    }
+    else if(m.type==="grey"){
+      const o=m.official||0, c=m.candidate||0;
+      sub.textContent = (en?"Team memory: ":"Bộ nhớ nhóm: ")+o+(en?" approved · ":" chuẩn · ")+c+(en?" community":" cộng đồng");
+    }
+    else if(m.type==="answer"){ busy=false; go.disabled=false; showResult(m.text, m.source); }
+    else if(m.type==="error"){ busy=false; go.disabled=false; result.innerHTML='<div class="banner err">'+(en?"Error: ":"Lỗi: ")+esc(m.text)+'</div>'; }
+  }
+
+  function ask(){
+    const t=input.value.trim(); if(!t||busy||!haveClaude) return;
+    busy=true; go.disabled=true;
+    result.innerHTML='<div class="typing"><span></span><span></span><span></span></div><p style="color:var(--muted);font-size:13px">'+(en?"Reading the drawing & checking standards...":"Đang đọc bản vẽ & tra tiêu chuẩn...")+'</p>';
+    post({type:"ask", text:t});
+  }
+  go.onclick=ask;
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); ask(); } });
+  input.addEventListener("input", ()=>{ input.style.height="auto"; input.style.height=Math.min(100,input.scrollHeight)+"px"; });
+  post({type:"ready"});
+</script>
+</body>
+</html>
