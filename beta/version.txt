@@ -1,3 +1,3 @@
-3.1.11
-sha256=a052eea413b219419bad85b21b989380276e6ca32f73bdfccd7a2ed132c052d4
-published=2026-12-23T11:53:30 by do_conghieu (BETA)
+3.1.12
+sha256=d4cbf21f0c0f8b5a4e71eab522406ffd2e8d3c947f338c406dcc509c47a3d07c
+published=2026-12-23T14:01:52 by do_conghieu (BETA)
