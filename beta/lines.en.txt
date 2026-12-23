@@ -1,0 +1,32 @@
+JOKE: Why did the wall break up with the floor? They had no connection. Get it? Join geometry!
+JOKE: I asked Revit for a simple change. Three hours later I am rebuilding the entire model.
+JOKE: Architects fear two things: clients saying just one small change and corrupt central files.
+JOKE: My favorite Revit error: Cannot be ignored. Thanks, very helpful.
+JOKE: BIM stands for But It Moved when elements randomly shift after sync.
+JOKE: The floor plan said open concept. The structural engineer said no.
+JOKE: I tried to place a door in a curtain wall once. The wall won.
+JOKE: Why did the architect break up with Revit? Too many unresolved warnings.
+JOKE: I live in your toolbar. The rent is cheap but the worksets are complicated.
+JOKE: Heard the structural engineer say the model is too heavy. I offered to delete some chairs.
+JOKE: BIM Level 2 compliance sounds fancy until you realize it means more meetings.
+JOKE: Asked a family why it was not loading. It said it needed space. Fair enough.
+TIP: Press VV to open Visibility Graphics faster than clicking through the menu.
+TIP: Use Tab to cycle through overlapping elements before you click to select.
+TIP: Type WT to tile all your open views side by side for easy comparison.
+TIP: In Dynamo, right-click a node output and select Watch to help debug your script.
+TIP: Press VV to open Visibility Graphics faster than clicking through the ribbon.
+TIP: Ctrl+Tab cycles through open views. Much faster than clicking each tab.
+TIP: Type WT to tile all open views side by side. Great for comparing details.
+TIP: Select elements then type HH to hide them temporarily in the current view.
+CARE: Your eyes work hard staring at screens. Look at something far away for a moment.
+CARE: A quick stretch keeps the creativity flowing. Your spine will thank you.
+CARE: Blink a few times. Your eyes have been staring at that schedule for a while.
+CARE: A quick stretch does wonders. Even crabs need to move their little legs.
+SYNC: Have you synced with central lately? Lost work makes crabs very sad.
+SYNC: Save and sync now. The cloud is not a backup if you never push to it.
+SYNC: When was your last Sync with Central? Just checking. No pressure. Okay a little pressure.
+SYNC: Save your work. I have seen things vanish that should not vanish.
+DREAM: Zzz... I dreamed all walls were self-healing and clash detection found zero issues...
+DREAM: Zzz... I was surfing on a perfect parametric wave while families loaded instantly...
+DREAM: Zzz... I dreamed every wall was joined perfectly and no warnings existed. Then I woke up.
+DREAM: Zzz... dreaming of a world where linked models load on the first try every single time.
