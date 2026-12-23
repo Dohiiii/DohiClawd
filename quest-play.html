@@ -74,6 +74,10 @@
   function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
   function ymStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1); }
   function ddStr(){ return pad(new Date().getDate()); }
+  // Answer obfuscation: decode the token in quest.txt (same formula as gen-quest-daily.ps1 /
+  // native Parse) so the public file can't be read to cheat. Plain 0-3 still works (legacy).
+  function ansSalt(s){ let x=0; for(let i=0;i<s.length;i++) x=(x+s.charCodeAt(i))%100000; return x; }
+  function ansDecode(qtext, tk){ if(tk<=3) return tk; const enc=tk%4, k=ansSalt(qtext)%4; return (((enc-k)%4)+4)%4; }
   function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 
   // Deterministic pick-of-the-day (32-bit LCG shuffle) so everyone gets the same 10.
@@ -119,7 +123,7 @@
     let txt="";
     try { const r = await fetch(SRC + "/quest.txt?t=" + Date.now(), {cache:"no-store"}); txt = await r.text(); } catch(e){}
     const pool = txt.split("\n").map(l=>l.trim().split("|")).filter(p=>p.length===6 && p[0].length>3)
-                    .map(p=>({q:p[0].trim(),o:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],a:+p[5]}));
+                    .map(p=>({q:p[0].trim(),o:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],a:ansDecode(p[0].trim(), +p[5])}));
     if (!pool.length){ msg('<p>'+T('Chưa tải được câu hỏi hôm nay.','Could not load today\'s questions.')+'</p><p class="sub">'+T('Thử lại sau nhé.','Try again later.')+'</p>'); return; }
     runQuiz(pickForDay(pool, COUNT));
   }
