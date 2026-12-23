@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clawd Quest</title>
 <style>
-  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f9eee8; --ink:#1a1e2a; --muted:#8a91a0;
-         --bg:#f4f5f8; --card:#fff; --line:#e3e7ee; --ok:#27ae7d; --oksoft:#e9f8f1; --bad:#e65353; --badsoft:#fcecec; }
-  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#3a2e28; --ink:#f0ece8; --muted:#a09891;
-         --bg:#201e1c; --card:#282523; --line:#463e39; --ok:#3ddba0; --oksoft:#23382f; --bad:#ff7a7a; --badsoft:#3a2626; }
+  :root{ --accent:#cd6a4a; --accent-d:#b85a3d; --soft:#f2ece9; --ink:#1d1d1f; --muted:#86868b;
+         --bg:#ececec; --card:#ffffff; --line:#d9d9de; --ok:#30a46c; --oksoft:#e6f6ee; --bad:#e5484d; --badsoft:#fceceb;
+         --glass:rgba(255,255,255,.62); --glassln:rgba(0,0,0,.08);
+         --grad1:#f3eeec; --grad2:#e9e6ec; --grad3:#eceef3; }
+  body.dark{ --accent:#e08262; --accent-d:#cd6a4a; --soft:#39322e; --ink:#f5f5f7; --muted:#98989d;
+         --bg:#1e1e1e; --card:#2c2c2e; --line:#3a3a3c; --ok:#30d158; --oksoft:#1f3326; --bad:#ff6961; --badsoft:#3a2524;
+         --glass:rgba(44,44,46,.55); --glassln:rgba(255,255,255,.1);
+         --grad1:#262322; --grad2:#1d1d20; --grad3:#201e24; }
   *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
   html{color-scheme:light}
   body.dark{color-scheme:dark}
-  html,body{margin:0;height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,sans-serif;color:var(--ink);background:linear-gradient(155deg,var(--grad1),var(--grad2) 55%,var(--grad3));-webkit-font-smoothing:antialiased}
   .app{display:flex;flex-direction:column;height:100vh}
   header{background:var(--accent);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
   header h1{font-size:19px;margin:0;font-weight:600}
@@ -21,7 +25,7 @@
   .bar > div{height:100%;width:100%;background:var(--accent);transition:width .1s linear}
   main{flex:1;overflow:auto;padding:22px}
   .q{font-size:19px;font-weight:600;line-height:1.45;margin:4px 0 20px}
-  .opt{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  .opt{display:flex;align-items:center;gap:14px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1.5px solid var(--glassln);border-radius:14px;
        padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:.12s;font-size:16px}
   .opt:hover{border-color:var(--accent);background:var(--soft)}
   .opt .badge{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);
@@ -29,7 +33,7 @@
   .opt.correct{background:var(--oksoft);border-color:var(--ok)} .opt.correct .badge{background:var(--ok);color:#fff}
   .opt.wrong{background:var(--badsoft);border-color:var(--bad)} .opt.wrong .badge{background:var(--bad);color:#fff}
   .opt.dim{opacity:.55} .opt.lock{pointer-events:none}
-  footer{background:#fff;border-top:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+  footer{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-top:1px solid var(--glassln);padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
   .score{color:var(--muted);font-weight:600;font-size:15px}
   .btn{background:var(--accent);color:#fff;border:0;border-radius:18px;padding:9px 20px;font-size:15px;font-weight:600;cursor:pointer}
   .btn:hover{background:var(--accent-d)}
