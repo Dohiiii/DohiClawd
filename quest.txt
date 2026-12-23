@@ -1,10 +1,10 @@
-Phím tắt "WA" trong Revit dùng để làm gì?|Mở Visibility/Graphics|Vẽ tường (Wall)|Tạo phòng|Căn chỉnh đối tượng|1
-Trong IFC, lớp (class) nào đại diện cho dầm?|IfcWall|IfcColumn|IfcBeam|IfcSlab|2
-Phần tử nào sau đây là "Datum" trong Revit?|Floor|Wall|Door|Grid|3
-"Shared Coordinates" trong Revit dùng để làm gì?|In ấn bản vẽ|Đồng bộ vị trí giữa các model link|Đổi màu đối tượng|Tạo schedule|1
-Loại tham số nào dùng chung cho tag và schedule qua nhiều dự án?|Family Parameter|Project Parameter|Shared Parameter|Global Parameter|2
-"Copy/Monitor" trong Revit thường dùng để?|Theo dõi grid/level từ model link|Đổi phase|Nhân bản sheet|Khóa view|0
-"Scope Box" trong Revit khống chế phạm vi của?|Màu sắc|Vật liệu|Phase|Grid và Level qua nhiều view|3
-"Phase Filter" của một view ảnh hưởng đến điều gì?|Đơn vị dự án|Hiển thị đối tượng theo giai đoạn|Tỉ lệ view|Phông chữ|1
-Trong MEP, "System" của Revit dùng để?|Tạo sheet|Đổi tỉ lệ|Nhóm các phần tử theo hệ kỹ thuật|Khóa view|2
-"Worksharing" trong Revit cho phép điều gì?|Nhiều người cùng làm trên một model|Xuất PDF nhanh|Tạo ảnh render|Đổi template|0
+Phím tắt "WA" trong Revit dùng để làm gì?|Mở Visibility/Graphics|Vẽ tường (Wall)|Tạo phòng|Căn chỉnh đối tượng|895
+Trong IFC, lớp (class) nào đại diện cho dầm?|IfcWall|IfcColumn|IfcBeam|IfcSlab|235
+Phần tử nào sau đây là "Datum" trong Revit?|Floor|Wall|Door|Grid|485
+"Shared Coordinates" trong Revit dùng để làm gì?|In ấn bản vẽ|Đồng bộ vị trí giữa các model link|Đổi màu đối tượng|Tạo schedule|672
+Loại tham số nào dùng chung cho tag và schedule qua nhiều dự án?|Family Parameter|Project Parameter|Shared Parameter|Global Parameter|569
+"Copy/Monitor" trong Revit thường dùng để?|Theo dõi grid/level từ model link|Đổi phase|Nhân bản sheet|Khóa view|185
+"Scope Box" trong Revit khống chế phạm vi của?|Màu sắc|Vật liệu|Phase|Grid và Level qua nhiều view|600
+"Phase Filter" của một view ảnh hưởng đến điều gì?|Đơn vị dự án|Hiển thị đối tượng theo giai đoạn|Tỉ lệ view|Phông chữ|493
+Trong MEP, "System" của Revit dùng để?|Tạo sheet|Đổi tỉ lệ|Nhóm các phần tử theo hệ kỹ thuật|Khóa view|401
+"Worksharing" trong Revit cho phép điều gì?|Nhiều người cùng làm trên một model|Xuất PDF nhanh|Tạo ảnh render|Đổi template|596
