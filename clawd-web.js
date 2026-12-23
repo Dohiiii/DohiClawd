@@ -81,7 +81,7 @@
   var x = innerWidth * 0.5, dir = 1, speed = 0.45 * (SCALE / 9);
   var baseY = function () { return innerHeight - pxH - 6; };
   var y = baseY();
-  var t = 0, state = "walk", stateT = 0, blink = 0, wave = 0, hop = 0, bubbleUntil = 0;
+  var t = 0, state = "walk", stateT = 0, blink = 0, wave = 0, hop = 0, bubbleUntil = 0, fallV = 0;
 
   function say() {
     bub.textContent = LINES[(Math.random() * LINES.length) | 0];
@@ -90,10 +90,35 @@
     bubbleUntil = performance.now() + 3800;
     state = "wave"; stateT = 0; wave = 0; hop = 1;
   }
-  hit.addEventListener("click", function (e) {
-    if (e.button !== 0) return;                   // left-click only
-    say();
+  // Left-click = talk.  Left-press + move = drag the crab around; on drop it falls back to the
+  // bottom and keeps walking. (Left button only; other buttons ignored.)
+  var dragging = false, offX = 0, offY = 0, downX = 0, downY = 0, moved = false;
+  hit.style.touchAction = "none";
+  hit.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;                    // left only
+    dragging = true; moved = false;
+    offX = e.clientX - x; offY = e.clientY - y;
+    downX = e.clientX; downY = e.clientY;
+    hit.style.cursor = "grabbing";
+    try { hit.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
   });
+  hit.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    x = e.clientX - offX; y = e.clientY - offY;
+    x = Math.max(0, Math.min(innerWidth - pxW, x));
+    y = Math.max(0, Math.min(innerHeight - pxH, y));
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 5) { moved = true; state = "drag"; bubbleUntil = 0; bub.style.opacity = "0"; }
+  });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false; hit.style.cursor = "pointer";
+    try { hit.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (!moved) say();                             // it was a click, not a drag
+    else { state = "fall"; }                        // let go -> fall back to the floor
+  }
+  hit.addEventListener("pointerup", endDrag);
+  hit.addEventListener("pointercancel", endDrag);
 
   function placeBubble() {
     var bx = x + pxW / 2 - bub.offsetWidth / 2;
@@ -112,11 +137,28 @@
     var facingRight = dir >= 0;
     var f = state === "walk" ? (Math.floor(t * 0.25) % 2) : 0;   // leg animation frame
     var armR = (state === "wave" && Math.sin(wave * 0.5) > 0) ? -1 : 0;   // right claw waves up
+    var armL = 0;
+    if (state === "fall") { armL = -1; armR = -1; }               // both claws up, holding the chute
+
+    // parachute (same look as the desktop app's parachute gesture) while drifting down
+    if (state === "fall") {
+      var cx = 6 * s, topY = -6 * s;
+      ctx.fillStyle = "#cd6a4a";
+      ctx.fillRect(cx - 3 * s, topY, 6 * s, s);
+      ctx.fillRect(cx - 4.5 * s, topY + s, 9 * s, s);
+      ctx.fillRect(cx - 5.5 * s, topY + 2 * s, 11 * s, s);
+      ctx.strokeStyle = EYE; ctx.lineWidth = Math.max(1, s / 5);
+      ctx.beginPath();
+      ctx.moveTo(cx - 5 * s, topY + 3 * s); ctx.lineTo(1 * s, 3 * s);
+      ctx.moveTo(cx + 5 * s, topY + 3 * s); ctx.lineTo(11 * s, 3 * s);
+      ctx.moveTo(cx, topY + 3 * s); ctx.lineTo(cx, 0);
+      ctx.stroke();
+    }
 
     ctx.fillStyle = ORANGE;
     ctx.fillRect(2 * s, 0, 8 * s, 6 * s);                         // body
-    ctx.fillRect(0, 3 * s, 2 * s, 2 * s);                         // left claw
-    ctx.fillRect(10 * s, (3 + armR) * s, 2 * s, 2 * s);           // right claw (waves)
+    ctx.fillRect(0, (3 + armL) * s, 2 * s, 2 * s);                // left claw
+    ctx.fillRect(10 * s, (3 + armR) * s, 2 * s, 2 * s);          // right claw
     var legs = [2, 4, 7, 9];
     for (var i = 0; i < 4; i++) {
       var len = state === "walk" ? (((i % 2) === f) ? 2 : 1) : 2;
@@ -152,9 +194,17 @@
       wave += dt / 16;
       hop = Math.max(0, Math.sin(wave * 0.4)) * SCALE * 0.6;
       if (wave > 16) { state = "walk"; stateT = 0; wave = 0; hop = 0; }
+    } else if (state === "fall") {
+      // Parachute drift: slow, steady descent with a gentle side-to-side sway.
+      y += 1.5 * (dt / 16);
+      x += Math.sin(t * 0.12) * 0.9 * (dt / 16);
+      x = Math.max(6, Math.min(innerWidth - pxW - 6, x));
+      var floor = baseY();
+      if (y >= floor) { y = floor; state = "walk"; stateT = 0; x = Math.max(6, Math.min(innerWidth - pxW - 6, x)); }
     }
 
-    y = baseY() - hop;
+    // While dragging / falling the position is free; otherwise sit on the floor (with hop).
+    if (state !== "drag" && state !== "fall") y = baseY() - hop;
 
     // keep hit-box on the crab
     hit.style.left = Math.round(x) + "px"; hit.style.top = Math.round(y) + "px";
