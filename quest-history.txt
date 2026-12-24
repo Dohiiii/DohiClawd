@@ -104,3 +104,23 @@ Trong Revit, "Callout" view được tạo ra để làm gì? | Phóng to một 
 Trong BIM, "COBie" là gì? | Định dạng trao đổi dữ liệu vận hành công trình | Phần mềm thiết kế 3D | Tiêu chuẩn an toàn lao động | Loại vật liệu xây dựng mới | 0
 Trong Revit, khi đặt cửa đi vào tường, cửa được gọi là gì? | Hosted element | System family | Datum element | Linked element | 0
 Trong xây dựng, "BOQ" là viết tắt của cụm từ gì? | Bill of Quantities | Building Operation Quality | Basic Outline Query | Branch Office Quota | 0
+Phím tắt "WA" trong Revit dùng để làm gì?|Mở Visibility/Graphics|Vẽ tường (Wall)|Tạo phòng|Căn chỉnh đối tượng|895
+Trong IFC, lớp (class) nào đại diện cho dầm?|IfcWall|IfcColumn|IfcBeam|IfcSlab|235
+Phần tử nào sau đây là "Datum" trong Revit?|Floor|Wall|Door|Grid|485
+"Shared Coordinates" trong Revit dùng để làm gì?|In ấn bản vẽ|Đồng bộ vị trí giữa các model link|Đổi màu đối tượng|Tạo schedule|672
+Loại tham số nào dùng chung cho tag và schedule qua nhiều dự án?|Family Parameter|Project Parameter|Shared Parameter|Global Parameter|569
+"Copy/Monitor" trong Revit thường dùng để?|Theo dõi grid/level từ model link|Đổi phase|Nhân bản sheet|Khóa view|185
+"Scope Box" trong Revit khống chế phạm vi của?|Màu sắc|Vật liệu|Phase|Grid và Level qua nhiều view|600
+"Phase Filter" của một view ảnh hưởng đến điều gì?|Đơn vị dự án|Hiển thị đối tượng theo giai đoạn|Tỉ lệ view|Phông chữ|493
+Trong MEP, "System" của Revit dùng để?|Tạo sheet|Đổi tỉ lệ|Nhóm các phần tử theo hệ kỹ thuật|Khóa view|401
+"Worksharing" trong Revit cho phép điều gì?|Nhiều người cùng làm trên một model|Xuất PDF nhanh|Tạo ảnh render|Đổi template|596
+Trong Revit, "Project Browser" hiển thị những gì? | Danh sách view và sheet dự án | Thông tin thời tiết công trường | Bảng giá vật liệu xây dựng | Lịch trình thi công chi tiết | 572
+Trong Revit, "Design Option" cho phép làm gì? | Xuất file IFC sang dự án khác | So sánh các phương án thiết kế | Chỉnh sửa thông số vật liệu | Tính khối lượng vật tư dự án | 338
+"Tag" trong Revit annotation dùng để làm gì? | Vẽ đường kích thước chi tiết | Tạo bảng thống kê khối lượng | Hiển thị thông tin đối tượng | Định nghĩa cao độ từng tầng | 158
+"Reference Plane" trong Revit thường dùng để? | Xuất bản vẽ sang file PDF | Chỉnh màu hiển thị view 3D | Liên kết file dự án bên ngoài | Làm chuẩn căn chỉnh family | 133
+Trong BIM, "Federated Model" là gì? | Mô hình tổng hợp nhiều bộ môn | Phần mềm để tính toán kết cấu | Tiêu chuẩn trao đổi dữ liệu BIM | Hệ thống lưu trữ dữ liệu mây | 569
+Trong Revit, "Dimension" annotation dùng để? | Tạo ghi chú văn bản chi tiết | Ghi kích thước của đối tượng | Định nghĩa giai đoạn xây dựng | Quản lý workset trong dự án | 431
+"Revision Cloud" trong Revit thể hiện điều gì? | Hệ thống cơ điện MEP tổng thể | Mức độ chi tiết LOD của family | Vùng được chỉnh sửa trên bản vẽ | Thông tin phối hợp đa bộ môn | 131
+Xuất file DWG từ Revit thường dùng để làm gì? | Tính toán khối lượng xây dựng | Phân tích năng lượng công trình | Phát hiện xung đột clash tự động | Chia sẻ bản vẽ với phần mềm CAD | 879
+Trong Revit, "Filled Region" thuộc loại element nào? | Detail element chỉ hiện trên view | Model element chứa hình học 3D | Datum element như grid và level | System family như tường và sàn | 348
+"Keynote" trong Revit annotation dùng để? | Tạo bảng schedule thống kê | Chú thích theo mã vật liệu | Định nghĩa mức chi tiết view | Quản lý revision bản vẽ | 584
