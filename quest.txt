@@ -1,10 +1,10 @@
-Trong Revit, "Project Browser" hiển thị những gì? | Danh sách view và sheet dự án | Thông tin thời tiết công trường | Bảng giá vật liệu xây dựng | Lịch trình thi công chi tiết | 572
-Trong Revit, "Design Option" cho phép làm gì? | Xuất file IFC sang dự án khác | So sánh các phương án thiết kế | Chỉnh sửa thông số vật liệu | Tính khối lượng vật tư dự án | 338
-"Tag" trong Revit annotation dùng để làm gì? | Vẽ đường kích thước chi tiết | Tạo bảng thống kê khối lượng | Hiển thị thông tin đối tượng | Định nghĩa cao độ từng tầng | 158
-"Reference Plane" trong Revit thường dùng để? | Xuất bản vẽ sang file PDF | Chỉnh màu hiển thị view 3D | Liên kết file dự án bên ngoài | Làm chuẩn căn chỉnh family | 133
-Trong BIM, "Federated Model" là gì? | Mô hình tổng hợp nhiều bộ môn | Phần mềm để tính toán kết cấu | Tiêu chuẩn trao đổi dữ liệu BIM | Hệ thống lưu trữ dữ liệu mây | 569
-Trong Revit, "Dimension" annotation dùng để? | Tạo ghi chú văn bản chi tiết | Ghi kích thước của đối tượng | Định nghĩa giai đoạn xây dựng | Quản lý workset trong dự án | 431
-"Revision Cloud" trong Revit thể hiện điều gì? | Hệ thống cơ điện MEP tổng thể | Mức độ chi tiết LOD của family | Vùng được chỉnh sửa trên bản vẽ | Thông tin phối hợp đa bộ môn | 131
-Xuất file DWG từ Revit thường dùng để làm gì? | Tính toán khối lượng xây dựng | Phân tích năng lượng công trình | Phát hiện xung đột clash tự động | Chia sẻ bản vẽ với phần mềm CAD | 879
-Trong Revit, "Filled Region" thuộc loại element nào? | Detail element chỉ hiện trên view | Model element chứa hình học 3D | Datum element như grid và level | System family như tường và sàn | 348
-"Keynote" trong Revit annotation dùng để? | Tạo bảng schedule thống kê | Chú thích theo mã vật liệu | Định nghĩa mức chi tiết view | Quản lý revision bản vẽ | 584
+What does "5D BIM" add to a 3D model beyond geometry and time scheduling? | Cost and quantity data | Energy performance data | Structural analysis data | Acoustic simulation data | 209
+In Revit, what is a "Template File" with extension .rte primarily used for? | Exporting models for clash detection | Sharing families between projects | Starting new projects with presets | Linking external reference files | 142
+What is the purpose of "View Range" settings in Revit plan views? | Specifying sheet paper size | Controlling print scale output | Defining cut plane and depth | Setting annotation text size | 724
+In Revit, "Visibility/Graphics" overrides allow users to do what? | Modify structural load paths | Control element display per view | Edit family parameter values | Change project unit settings | 95
+What is "BIM Level 2" primarily characterized by? | Single author working alone | Manual 2D drawing exchange | Fully integrated database | Federated model collaboration | 293
+In Revit, the "Family Editor" environment is used for what purpose? | Managing project worksets | Generating model schedules | Creating loadable families | Setting up print layouts | 603
+What is the difference between "Project North" and "True North" in Revit? | Metric versus imperial units | Temporary versus permanent | Drawing layout versus solar | Plan views versus sections | 44
+In BIM workflows, what file format is commonly exported for Navisworks review? | PDF document format file | NWC cache file format | DWF web format file | STL printing file format | 615
+What does the "Underlay" feature in Revit floor plan views allow users to do? | Display another level as reference | Add watermark graphics to sheets | Insert background image files | Create foundation detail layers | 382
+In Revit, what is a "Group" of elements primarily used for? | Assigning elements to worksets | Creating structural load paths | Defining view template rules | Combining elements for reuse | 192
