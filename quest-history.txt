@@ -134,3 +134,13 @@ What is the difference between "Project North" and "True North" in Revit? | Metr
 In BIM workflows, what file format is commonly exported for Navisworks review? | PDF document format file | NWC cache file format | DWF web format file | STL printing file format | 615
 What does the "Underlay" feature in Revit floor plan views allow users to do? | Display another level as reference | Add watermark graphics to sheets | Insert background image files | Create foundation detail layers | 382
 In Revit, what is a "Group" of elements primarily used for? | Assigning elements to worksets | Creating structural load paths | Defining view template rules | Combining elements for reuse | 192
+Trong Revit, "Crop Region" của view dùng để làm gì? | Giới hạn phạm vi hiển thị | Thay đổi màu nền bản vẽ | Thêm chú thích văn bản | Xuất view thành file ảnh | 259
+Thuật ngữ "Formwork" trong xây dựng là gì? | Hệ kết cấu thép khung | Cốp pha đổ bê tông | Giàn giáo thi công | Gạch xây tường chèn | 175
+Trong BIM, "Open BIM" ám chỉ điều gì? | Phần mềm hoàn toàn miễn phí | Mô hình không có mật khẩu | Trao đổi dữ liệu liên thông | Dự án công khai trên mạng | 526
+"Curing" bê tông trong xây dựng là gì? | Trộn các thành phần vật liệu | Đầm chặt khi đổ vào khuôn | Tháo dỡ cốp pha sau đông | Bảo dưỡng để đạt cường độ | 213
+Trong Revit, "Spot Elevation" dùng để làm gì? | Ghi cao độ điểm cụ thể | Đánh dấu vị trí va chạm | Tô màu vùng được chọn | Vẽ đường kích thước dài | 166
+Trong Revit, "Interference Check" dùng để làm gì? | Kiểm tra lỗi chính tả chú thích | Phát hiện va chạm giữa cấu kiện | Đánh giá hiệu năng file dự án | So sánh các phiên bản mô hình | 618
+Vật liệu "Gypsum Board" thường dùng cho việc gì? | Đổ móng bê tông cốt thép | Lợp mái ngói công trình | Làm tường vách thạch cao | Gia cố cốt thép cho dầm | 868
+Trong Revit, "Transfer Project Standards" dùng để? | Xuất file sang định dạng khác | Liên kết với mô hình ngoài | Chia sẻ dự án với người khác | Sao chép cài đặt giữa dự án | 472
+Chức năng "Reload Latest" trong Revit dùng để? | Cập nhật từ Central File | Tải lại file liên kết lỗi | Khởi động lại phần mềm | Xuất file định dạng mới | 510
+Trong Revit, "Duplicate View" tạo ra điều gì? | Liên kết đến dự án ngoài | Bản sao view mới độc lập | File dự án hoàn toàn mới | Bản vẽ với tỷ lệ khác | 56
