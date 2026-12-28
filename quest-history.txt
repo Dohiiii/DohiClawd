@@ -144,3 +144,13 @@ Vật liệu "Gypsum Board" thường dùng cho việc gì? | Đổ móng bê t�
 Trong Revit, "Transfer Project Standards" dùng để? | Xuất file sang định dạng khác | Liên kết với mô hình ngoài | Chia sẻ dự án với người khác | Sao chép cài đặt giữa dự án | 472
 Chức năng "Reload Latest" trong Revit dùng để? | Cập nhật từ Central File | Tải lại file liên kết lỗi | Khởi động lại phần mềm | Xuất file định dạng mới | 510
 Trong Revit, "Duplicate View" tạo ra điều gì? | Liên kết đến dự án ngoài | Bản sao view mới độc lập | File dự án hoàn toàn mới | Bản vẽ với tỷ lệ khác | 56
+Trong Revit, "Mullion" trong hệ Curtain Wall là gì? | Thanh chia khung mặt dựng | Tấm kính trong mặt dựng | Lớp cách nhiệt mặt dựng | Hệ thống thoát nước mái | 185
+"Lanh tô" trong xây dựng có chức năng chính gì? | Chống thấm phần mái | Chịu tải trên ô cửa | Cách âm cho tường | Trang trí mặt tiền | 218
+Trong Revit, "Detail Item" thuộc loại phần tử nào? | Phần tử mô hình 3D | Phần tử hệ thống MEP | Phần tử chi tiết 2D | Phần tử tham chiếu | 476
+"Shop Drawing" trong dự án xây dựng là gì? | Bản vẽ thiết kế ý tưởng | Bản vẽ pháp lý dự án | Bản vẽ hoàn công dự án | Bản vẽ thi công chi tiết | 186
+Trong quy trình BIM, "EIR" là viết tắt của gì? | Employer's Information Requirements | Engineering Integration Report | Export Information Review | Element Identification Record | 131
+"Cốt đai" trong dầm bê tông cốt thép chịu lực gì? | Chịu lực uốn chính | Chịu cắt và giữ thép | Chống co ngót bê tông | Tăng khả năng nén | 413
+Trong Revit, "View Filter" cho phép người dùng làm gì? | Xóa phần tử không cần thiết | Xuất bản vẽ ra file tự động | Thay đổi hiển thị theo điều kiện | Nhập mô hình từ file ngoài | 606
+"Mái đón" (Canopy) trong kiến trúc dùng để làm gì? | Che mái chính công trình | Làm trần giả trong nhà | Hệ thoát nước trên mái | Che nắng mưa lối vào | 874
+Trong Revit, file có đuôi ".rfa" là loại file gì? | File Family của Revit | File Project của Revit | File Template dự án | File thống kê bảng biểu | 467
+"Punch List" trong dự án xây dựng nghĩa là gì? | Danh sách vật tư cần mua | Danh mục sửa trước nghiệm thu | Bảng tiến độ thi công | Hồ sơ bàn giao dự án | 343
