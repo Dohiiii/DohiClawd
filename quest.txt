@@ -1,10 +1,10 @@
-Trong Revit, "Mullion" trong hệ Curtain Wall là gì? | Thanh chia khung mặt dựng | Tấm kính trong mặt dựng | Lớp cách nhiệt mặt dựng | Hệ thống thoát nước mái | 185
-"Lanh tô" trong xây dựng có chức năng chính gì? | Chống thấm phần mái | Chịu tải trên ô cửa | Cách âm cho tường | Trang trí mặt tiền | 218
-Trong Revit, "Detail Item" thuộc loại phần tử nào? | Phần tử mô hình 3D | Phần tử hệ thống MEP | Phần tử chi tiết 2D | Phần tử tham chiếu | 476
-"Shop Drawing" trong dự án xây dựng là gì? | Bản vẽ thiết kế ý tưởng | Bản vẽ pháp lý dự án | Bản vẽ hoàn công dự án | Bản vẽ thi công chi tiết | 186
-Trong quy trình BIM, "EIR" là viết tắt của gì? | Employer's Information Requirements | Engineering Integration Report | Export Information Review | Element Identification Record | 131
-"Cốt đai" trong dầm bê tông cốt thép chịu lực gì? | Chịu lực uốn chính | Chịu cắt và giữ thép | Chống co ngót bê tông | Tăng khả năng nén | 413
-Trong Revit, "View Filter" cho phép người dùng làm gì? | Xóa phần tử không cần thiết | Xuất bản vẽ ra file tự động | Thay đổi hiển thị theo điều kiện | Nhập mô hình từ file ngoài | 606
-"Mái đón" (Canopy) trong kiến trúc dùng để làm gì? | Che mái chính công trình | Làm trần giả trong nhà | Hệ thoát nước trên mái | Che nắng mưa lối vào | 874
-Trong Revit, file có đuôi ".rfa" là loại file gì? | File Family của Revit | File Project của Revit | File Template dự án | File thống kê bảng biểu | 467
-"Punch List" trong dự án xây dựng nghĩa là gì? | Danh sách vật tư cần mua | Danh mục sửa trước nghiệm thu | Bảng tiến độ thi công | Hồ sơ bàn giao dự án | 343
+Trong Revit, "Synchronize with Central" dùng để làm gì? | Đồng bộ thay đổi với file trung tâm | Xuất bản vẽ ra định dạng PDF | Tạo bản sao lưu dự án hiện tại | Kiểm tra xung đột giữa các mô hình | 214
+Trong BIM, LOD 100 thể hiện mức độ chi tiết nào của mô hình? | Thể hiện đầy đủ chi tiết thi công | Khối hình học ý tưởng sơ bộ | Bản vẽ hoàn công chính xác cao | Thông tin vận hành bảo trì đầy đủ | 757
+Thí nghiệm độ sụt bê tông dùng để kiểm tra tính chất gì? | Cường độ chịu nén của bê tông | Khả năng chống thấm nước | Độ dẻo và tính công tác | Thời gian đông kết xi măng | 206
+Khe co giãn trong công trình có chức năng chính gì? | Tăng cường độ cứng kết cấu | Giảm tải trọng lên móng công trình | Ngăn chặn sự xâm nhập nước mưa | Cho phép giãn nở do nhiệt độ | 367
+Trong Revit, chức năng "Pin" của phần tử dùng để làm gì? | Ngăn di chuyển hoặc xóa nhầm | Liên kết với file bên ngoài | Chia sẻ tham số qua dự án | Tạo bản sao nhiều phần tử | 870
+Vách cứng (Shear Wall) trong kết cấu có vai trò chính gì? | Cách âm giữa các không gian | Chịu lực ngang và chống động đất | Chống cháy lan giữa các khu vực | Cách nhiệt cho vỏ công trình | 887
+Tiêu chuẩn ISO 19650 quy định về lĩnh vực nào? | An toàn phòng cháy chữa cháy | Thiết kế kết cấu bê tông cốt thép | Quản lý thông tin trong BIM | Quy hoạch đô thị và hạ tầng | 326
+Trong Revit, công cụ "Array" cho phép người dùng làm gì? | Cắt phần tử theo đường vẽ | Ghép nối hai phần tử lại | Căn chỉnh theo đường tham chiếu | Tạo nhiều bản sao theo mẫu | 933
+Giàn giáo thi công có chức năng chính gì? | Tạo sàn làm việc tạm thời | Gia cố kết cấu vĩnh cửu | Ngăn bụi ra môi trường | Vận chuyển vật liệu lên cao | 550
+Trong Revit, "Host" element là phần tử có đặc điểm gì? | Chỉ hiển thị trong view 3D | Chứa các phần tử khác gắn vào | Tự động cập nhật kích thước | Được chia sẻ qua nhiều dự án | 64
