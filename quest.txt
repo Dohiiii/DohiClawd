@@ -1,10 +1,10 @@
-Trong Revit, "Synchronize with Central" dùng để làm gì? | Đồng bộ thay đổi với file trung tâm | Xuất bản vẽ ra định dạng PDF | Tạo bản sao lưu dự án hiện tại | Kiểm tra xung đột giữa các mô hình | 214
-Trong BIM, LOD 100 thể hiện mức độ chi tiết nào của mô hình? | Thể hiện đầy đủ chi tiết thi công | Khối hình học ý tưởng sơ bộ | Bản vẽ hoàn công chính xác cao | Thông tin vận hành bảo trì đầy đủ | 757
-Thí nghiệm độ sụt bê tông dùng để kiểm tra tính chất gì? | Cường độ chịu nén của bê tông | Khả năng chống thấm nước | Độ dẻo và tính công tác | Thời gian đông kết xi măng | 206
-Khe co giãn trong công trình có chức năng chính gì? | Tăng cường độ cứng kết cấu | Giảm tải trọng lên móng công trình | Ngăn chặn sự xâm nhập nước mưa | Cho phép giãn nở do nhiệt độ | 367
-Trong Revit, chức năng "Pin" của phần tử dùng để làm gì? | Ngăn di chuyển hoặc xóa nhầm | Liên kết với file bên ngoài | Chia sẻ tham số qua dự án | Tạo bản sao nhiều phần tử | 870
-Vách cứng (Shear Wall) trong kết cấu có vai trò chính gì? | Cách âm giữa các không gian | Chịu lực ngang và chống động đất | Chống cháy lan giữa các khu vực | Cách nhiệt cho vỏ công trình | 887
-Tiêu chuẩn ISO 19650 quy định về lĩnh vực nào? | An toàn phòng cháy chữa cháy | Thiết kế kết cấu bê tông cốt thép | Quản lý thông tin trong BIM | Quy hoạch đô thị và hạ tầng | 326
-Trong Revit, công cụ "Array" cho phép người dùng làm gì? | Cắt phần tử theo đường vẽ | Ghép nối hai phần tử lại | Căn chỉnh theo đường tham chiếu | Tạo nhiều bản sao theo mẫu | 933
-Giàn giáo thi công có chức năng chính gì? | Tạo sàn làm việc tạm thời | Gia cố kết cấu vĩnh cửu | Ngăn bụi ra môi trường | Vận chuyển vật liệu lên cao | 550
-Trong Revit, "Host" element là phần tử có đặc điểm gì? | Chỉ hiển thị trong view 3D | Chứa các phần tử khác gắn vào | Tự động cập nhật kích thước | Được chia sẻ qua nhiều dự án | 64
+Trong Revit, file dự án có đuôi mở rộng là gì? | .dwg | .skp | .rvt | .pln | 929
+Đầm dùi bê tông có tác dụng chính gì trong thi công? | Làm chặt và đuổi bọt khí | Trộn đều bê tông trong xe | Tăng nhiệt độ bê tông | Giữ ẩm bề mặt bê tông | 742
+Autodesk Revit thuộc nhóm phần mềm nào sau đây? | Phần mềm quản lý dự án | Phần mềm mô hình hóa BIM | Phần mềm đồ họa quảng cáo | Phần mềm bảng tính dữ liệu | 927
+Trong Revit, nhấn phím Tab khi di chuột lên phần tử sẽ làm gì? | Xóa phần tử đang chọn | Sao chép phần tử sang nơi khác | Ẩn phần tử khỏi view | Chọn phần tử nằm phía sau | 416
+Thành phần chính của bê tông thông thường gồm những gì? | Thép hình, gỗ dán, kính cường lực | Gạch nung, vữa xây, sơn nước | Xi măng, cát, đá dăm, nước | Nhựa đường, đất nền, sỏi cuội | 321
+Trong BIM, "Coordination Meeting" là cuộc họp để làm gì? | Tuyển dụng nhân sự dự án | Phối hợp rà soát mô hình | Ký kết hợp đồng nhà thầu | Nghiệm thu hoàn công trình | 981
+Công cụ "Mirror" trong Revit dùng để thực hiện thao tác gì? | Tạo bản sao đối xứng qua trục | Xoay phần tử theo góc bất kỳ | Phóng to phần tử theo tỷ lệ | Thay đổi vật liệu phần tử | 329
+Cột trong kết cấu nhà cao tầng có vai trò chính gì? | Ngăn chia các không gian | Chống thấm tầng hầm | Trang trí mặt tiền nhà | Truyền tải trọng xuống móng | 15
+Trong Revit, tính năng "Snap" giúp người dùng làm gì? | Chụp ảnh màn hình hiện tại | Xuất file định dạng nhanh | Bắt điểm chính xác khi vẽ | Lưu dự án theo thời gian | 491
+Phím tắt "ZA" trong Revit thực hiện thao tác gì? | Hoàn tác thao tác trước đó | Thu phóng toàn bộ trong view | Tạo tường mới trong dự án | Lưu file dự án hiện tại | 653
